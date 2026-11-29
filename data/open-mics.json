@@ -276,12 +276,16 @@
     "priceForTime": "Free",
     "openMicType": "Comedy",
     "ageRequirement": "21+",
-    "requirementsInfo": "Womxn, trans, queer, POC & disabled focused comedy open mic. Doors 7:00 PM, show 7:30 PM. Signups open Sundays via their Linktree.",
+    "requirementsInfo": "Womxn, trans, queer, POC & disabled focused comedy open mic. Runs the 1st and last Tuesday of each month. Doors 7:00 PM, show 7:30 PM. Signups open the Sunday before via their Linktree. Skips some holidays, so check their Instagram.",
     "webSignup": "https://linktr.ee/comedynestseattle",
-    "recurrenceText": "Every Tuesday",
+    "recurrenceText": "Every 1st & last Tuesday",
     "recurrence": {
-      "type": "weekly",
-      "weekday": "Tuesday"
+      "type": "monthly-multiple-nth-weekdays",
+      "weekday": "Tuesday",
+      "nth": [
+        1,
+        -1
+      ]
     },
     "latitude": 47.615234,
     "longitude": -122.349976,
@@ -291,7 +295,8 @@
     "featureSchedule": {
       "2026-11-03": "Min Lin",
       "2026-12-01": "Emmett Montgomery"
-    }
+    },
+    "showWhenInactive": true
   },
   {
     "id": "tacoma-comedy-downtown-933-market-st-tacoma-wa-98402",
