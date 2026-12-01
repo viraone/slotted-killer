@@ -2198,5 +2198,35 @@
     },
     "latitude": 47.622211,
     "longitude": -122.320827
+  },
+  {
+    "id": "engels-pub-113-5th-ave-s-edmonds-wa-98020",
+    "name": "Engel's Pub Open Mic Stand Up Comedy",
+    "venue": "Engel's Pub",
+    "location": "113 5th Ave S, Edmonds, WA 98020",
+    "timeSignupStart": "6:30pm/7pm",
+    "signupDetails": "Sign-ups at 6:30 PM.",
+    "monday": "no",
+    "tuesday": "Yes",
+    "wednesday": "no",
+    "thursday": "no",
+    "friday": "no",
+    "saturday": "no",
+    "sunday": "no",
+    "priceForTime": "Free",
+    "openMicType": "Comedy",
+    "ageRequirement": "",
+    "requirementsInfo": "Stand-up comedy open mic, 1st Tuesday of every month. Sign-ups 6:30 PM, comedy starts 7:00 PM. Free. Hosted by Nikki Glaros.",
+    "host": "Nikki Glaros",
+    "webSignup": "",
+    "showWhenInactive": true,
+    "recurrenceText": "Every 1st Tuesday",
+    "recurrence": {
+      "type": "monthly-nth-weekday",
+      "weekday": "Tuesday",
+      "nth": 1
+    },
+    "latitude": 47.810403,
+    "longitude": -122.377482
   }
 ]
