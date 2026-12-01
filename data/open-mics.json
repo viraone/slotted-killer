@@ -184,7 +184,7 @@
     "ageRequirement": "21+",
     "requirementsInfo": "Stand-up comedy open mic. Sign up in person or check monthly list online.",
     "webSignup": "https://www.barkentertainment.com/open-mic",
-    "listLabel": "6th & Proctor November List",
+    "listLabel": "6th & Proctor December List",
     "listUrl": "https://www.barkentertainment.com/copy-of-tcc2-june-list",
     "listSourceUrl": "https://www.barkentertainment.com/open-mic",
     "recurrenceText": "Every Monday & Thursday",
@@ -201,7 +201,12 @@
     "latitude": 47.255369,
     "longitude": -122.48735,
     "hostSchedule": {
-      "2026-11-30": "Bruce Detore"
+      "2026-11-30": "Bruce Detore",
+      "2026-12-07": "Andrake West",
+      "2026-12-10": "James Fitz",
+      "2026-12-14": "Danny Anderson",
+      "2026-12-21": "Bree Real",
+      "2026-12-28": "Erica Tausch"
     }
   },
   {
@@ -323,10 +328,16 @@
     },
     "latitude": 47.253971,
     "longitude": -122.441551,
-    "listLabel": "Downtown November List",
+    "listLabel": "Downtown December List",
     "listUrl": "https://www.barkentertainment.com/copy-of-bricktown-may-list",
     "listSourceUrl": "https://www.barkentertainment.com/open-mic",
-    "hostSchedule": {}
+    "hostSchedule": {
+      "2026-12-01": "Samuel Tweed",
+      "2026-12-08": "ice Det",
+      "2026-12-15": "Peter Artm",
+      "2026-12-16": "Robert Pinner Thor",
+      "2026-12-29": "Andy Harter Logan Cantrell"
+    }
   },
   {
     "id": "super-funny-comedy-8402-s-hosmer-st-annex-building-tacoma-wa-98444",
