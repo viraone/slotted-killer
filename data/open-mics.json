@@ -2168,5 +2168,35 @@
     "showWhenInactive": true,
     "latitude": 47.614216,
     "longitude": -122.320869
+  },
+  {
+    "id": "chandelier-lounge-416-broadway-e-seattle-wa-98102",
+    "name": "Chandelier Lounge Open Mic Night",
+    "venue": "Chandelier Lounge",
+    "location": "416 Broadway E, Seattle, WA 98102",
+    "timeSignupStart": "/5pm-7pm",
+    "monday": "no",
+    "tuesday": "no",
+    "wednesday": "no",
+    "thursday": "no",
+    "friday": "no",
+    "saturday": "no",
+    "sunday": "Yes",
+    "priceForTime": "Free",
+    "openMicType": "Mix Music Mic / Comedy",
+    "ageRequirement": "",
+    "requirementsInfo": "Open Mic Night every 3rd Sunday of the month, 5 PM - 7 PM, no cover. Live music, poetry and storytelling; stand-up comedy is welcome (confirmed by the venue).",
+    "host": "",
+    "contact": "https://instagram.com/chandelierloungeseattle",
+    "webSignup": "",
+    "showWhenInactive": true,
+    "recurrenceText": "Every 3rd Sunday",
+    "recurrence": {
+      "type": "monthly-nth-weekday",
+      "weekday": "Sunday",
+      "nth": 3
+    },
+    "latitude": 47.622211,
+    "longitude": -122.320827
   }
 ]
