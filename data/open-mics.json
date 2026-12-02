@@ -436,7 +436,7 @@
     "openMicType": "Comedy",
     "ageRequirement": "21+",
     "requirementsInfo": "Please confirm the event schedule on the venue’s website before attending. Doors open at 6:00 PM, and the show starts at 7:00 PM.",
-    "webSignup": "https://docs.google.com/forms/d/1ivGP4Ombxk9TOA3ZmFIOnx3OWZXimJpaS07WBUAPl84/viewform?edit_requested=true",
+    "webSignup": "https://www.emeraldcitycomedy.com/pages/open-mic-night",
     "recurrenceText": "Select Tuesdays, posted monthly",
     "recurrence": {
       "type": "weekly",
@@ -453,7 +453,9 @@
     },
     "latitude": 47.62026,
     "longitude": -122.320449,
-    "showWhenInactive": true
+    "showWhenInactive": true,
+    "signupType": "both",
+    "signupDetails": "Walk-in draw 6:00-6:45 PM for one of 15 3-minute spots, or submit your availability online (5-minute set) on the venue's open mic page. Online signups open on the 21st for the following month. Signing up doesn't guarantee a spot."
   },
   {
     "id": "mountain-room-bar-3100-airport-way-s-seattle-wa-98134",
