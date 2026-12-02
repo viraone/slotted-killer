@@ -2303,6 +2303,33 @@ function formatUpcomingOpenMicDate(date) {
   return `${dayName}, ${months[month - 1]} ${dayOfMonth} ${year}`;
 }
 
+// 'Tuesday, Dec 8' — the Seattle weekday and month/day, no year. Month names
+// match formatUpcomingOpenMicDate (September is 'Sept').
+function formatOpenMicShortDate(date) {
+  const { month, dayOfMonth, dayName } = getSeattleNow(date);
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sept', 'Oct', 'Nov', 'Dec'];
+  return `${dayName}, ${months[month - 1]} ${dayOfMonth}`;
+}
+
+// Venue-calendar mics ("Select Tuesdays, posted monthly") are typed 'weekly'
+// but only run on the dates the venue has posted, so they are not really every
+// week and must get the exact-date badge like the monthly types. A plain
+// weekly mic (even one with skipDates) is genuinely every week and gets none.
+function openMicNeedsDateBadge(mic) {
+  const recurrence = mic && mic.recurrence;
+  if (!recurrence) return false;
+  if (recurrence.type !== 'weekly') return true;
+  return Boolean(recurrence.checkedAt || recurrence.confirmedThrough);
+}
+
+// The eyebrow above the day list. When the selected weekday is not today it
+// says what today really is, so "Upcoming Open Mics" is never misread as
+// happening today.
+function buildOpenMicEyebrowText(isToday, now) {
+  if (isToday) return 'Open Mics Today';
+  return `Upcoming Open Mics · Today is ${formatOpenMicShortDate(now)}`;
+}
+
 // Format a stored YYYY-MM-DD key without building a Date, so the day cannot
 // shift across time zones.
 function formatCheckedAtDate(dateKey) {
@@ -3115,10 +3142,9 @@ function renderOpenMicCard(mic, isNext, isToday = true, currentSeattleMinutes = 
       badges.append(badge);
     } else if (!holidayStatus) {
       const badge = document.createElement('span');
-      // Monthly mics have odd schedules, so the card just says whether the mic is
-      // on for the selected day rather than quoting a date the reader has to check.
+      // Monthly mics have odd schedules, so the card names the exact selected date.
       badge.className = 'inline-block rounded-lg border border-red-500 bg-red-600/30 px-3.5 py-2 text-sm font-black uppercase tracking-wider text-red-200 shadow-sm';
-      badge.textContent = isToday ? 'Not happening tonight' : `Not happening this ${getSeattleNow(selectedDateObj).dayName}`;
+      badge.textContent = isToday ? 'Not happening tonight' : `Not happening ${formatOpenMicShortDate(selectedDateObj)}`;
       badges.append(badge);
 
       const nextBadge = document.createElement('span');
@@ -3142,12 +3168,12 @@ function renderOpenMicCard(mic, isNext, isToday = true, currentSeattleMinutes = 
   }
   card.append(badges);
 
-  const isNonWeeklyRecurring = Boolean(mic.recurrence && mic.recurrence.type !== 'weekly');
-  if (!isLockedPreview && isNonWeeklyRecurring && selectedDateObj
+  const needsDateBadge = openMicNeedsDateBadge(mic);
+  if (!isLockedPreview && needsDateBadge && selectedDateObj
     && (!selectedHoliday || holidayStatus === 'confirmed')) {
     const confirmBadge = document.createElement('span');
     confirmBadge.className = 'inline-block rounded border border-[#00C805]/50 bg-[#00C805]/10 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-[#00C805]';
-    confirmBadge.textContent = isToday ? '✓ Happening tonight!' : isSearchResult ? '✓ Happening on this date!' : `✓ Happening this ${getSeattleNow(selectedDateObj).dayName}!`;
+    confirmBadge.textContent = isToday ? '✓ Happening tonight!' : `✓ Happening ${formatOpenMicShortDate(selectedDateObj)}!`;
     badges.append(confirmBadge);
   }
 
@@ -3533,7 +3559,7 @@ async function renderOpenMicMapView() {
   openMicMapDayLabel.textContent = selectedDateParts.dayName;
   openMicMapDateLabel.textContent = formatSeattleCalendarDate(selectedDate.date);
   openMicTonightTitle.textContent = `${selectedDateParts.dayName}'s Mics`;
-  if (openMicMapEyebrow) openMicMapEyebrow.textContent = 'Open Mics Today';
+  if (openMicMapEyebrow) openMicMapEyebrow.textContent = buildOpenMicEyebrowText(selectedDate.isToday, now);
   if (openMicTonightEyebrow) openMicTonightEyebrow.textContent = 'Selected day';
   updateOpenMicDaySelector(selectedDateParts.dayName);
   updateOpenMicTypeFilter(selectedOpenMicType);
