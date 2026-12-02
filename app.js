@@ -1533,6 +1533,14 @@ function renderOpenMicSearchDetails(mic, date, { includePrimaryActions = true } 
   time.textContent = buildOpenMicTimeLabel(mic);
   details.append(time);
 
+  const nextNote = buildNextOpenMicNote(
+    mic,
+    validDate,
+    'Next open mic:',
+    'open-mic-search-details__line'
+  );
+  if (nextNote) details.append(nextNote);
+
   const signupLabel = formatMinutesToClock(mic.signupMinutes);
   if (signupLabel) {
     const signup = document.createElement('p');
@@ -2272,6 +2280,21 @@ function getNextOpenMicOccurrenceDate(mic, afterDate) {
     if (openMicOccursOnSeattleDate(mic, getSeattleNow(candidate))) return candidate;
   }
   return null;
+}
+
+// Venue-calendar mics ("select Tuesdays, posted monthly") skip dates, so say
+// when the next one actually is. Counts strictly after afterDate and honors
+// skipDates and confirmedThrough through getNextOpenMicOccurrenceDate.
+function buildNextOpenMicNote(mic, afterDate, label, className) {
+  const recurrence = mic.recurrence;
+  if (!recurrence || !(recurrence.checkedAt || recurrence.confirmedThrough)) return null;
+  const from = afterDate instanceof Date && !Number.isNaN(afterDate.getTime()) ? afterDate : new Date();
+  const next = getNextOpenMicOccurrenceDate(mic, from);
+  if (!next) return null;
+  const note = document.createElement('p');
+  note.className = className;
+  note.textContent = `${label} ${formatUpcomingOpenMicDate(next)}`;
+  return note;
 }
 
 function formatUpcomingOpenMicDate(date) {
@@ -3204,6 +3227,17 @@ function renderOpenMicCard(mic, isNext, isToday = true, currentSeattleMinutes = 
   timeLine.className = 'mt-1 text-sm font-semibold leading-5 text-zinc-400 sm:text-base';
   timeLine.textContent = buildOpenMicTimeLabel(mic);
   card.append(timeLine);
+
+  // Locked previews already carry a "Next one" badge, so only live cards add it.
+  if (!isLockedPreview) {
+    const nextNote = buildNextOpenMicNote(
+      mic,
+      selectedDateObj,
+      'Next one after this:',
+      'mt-1 text-sm font-semibold text-[#00C805]'
+    );
+    if (nextNote) card.append(nextNote);
+  }
 
   const travelEstimate = getOpenMicTravelEstimate(mic);
   if (travelEstimate) {
