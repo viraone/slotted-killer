@@ -2311,6 +2311,146 @@ function formatOpenMicShortDate(date) {
   return `${dayName}, ${months[month - 1]} ${dayOfMonth}`;
 }
 
+// The Seattle month/day ("Dec 3") used by the collapsed off-group pill. Month
+// names match formatUpcomingOpenMicDate (September is 'Sept').
+function formatOpenMicSeattleMonthDay(date) {
+  const { month, dayOfMonth } = getSeattleNow(date);
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sept', 'Oct', 'Nov', 'Dec'];
+  return `${months[month - 1]} ${dayOfMonth}`;
+}
+
+// The collapsed off-group summary label. `isToday` reads "tonight" and names
+// the Seattle weekday of `date`; otherwise the date is spelled out with
+// formatOpenMicShortDate. `unconfirmedCount` widens the wording to "off or
+// unconfirmed" when any entry is unconfirmed.
+function buildOpenMicOffGroupLabel(count, unconfirmedCount, isToday, date) {
+  const noun = count === 1 ? 'mic' : 'mics';
+  const verb = count === 1 ? 'is' : 'are';
+  const state = unconfirmedCount > 0 ? 'off or unconfirmed' : 'off';
+  if (isToday) {
+    const { dayName } = getSeattleNow(date);
+    return `${count} ${dayName} ${noun} ${verb} ${state} tonight`;
+  }
+  return `${count} ${noun} ${verb} ${state} ${formatOpenMicShortDate(date)}`;
+}
+
+// The small amber pill on a collapsed off-group row. A holiday name wins, then
+// the unconfirmed note, then the next date, then a fallback.
+function buildOpenMicOffStatusText({ upcomingDate, isUnconfirmed, holidayName }) {
+  const hasDate = upcomingDate instanceof Date && !Number.isNaN(upcomingDate.getTime());
+  if (holidayName) {
+    return hasDate
+      ? `Off for ${holidayName} · Next ${formatOpenMicSeattleMonthDay(upcomingDate)}`
+      : `Off for ${holidayName}`;
+  }
+  if (isUnconfirmed) return 'Schedule not posted yet';
+  if (hasDate) return `Next ${formatOpenMicSeattleMonthDay(upcomingDate)}`;
+  return 'Next date not posted';
+}
+
+// The day name for which the collapsed off-group is currently open (null =
+// closed). Survives re-renders of the same selected day (type filter, Show
+// Distance); a different day resets it to closed.
+let openMicOffGroupOpenDayName = null;
+
+// One collapsed group holding every mic that is NOT on for the selected date.
+// `entries` are { mic, upcomingDate, isUnconfirmed, holidayName }. Each row is
+// a native <details> that reveals the mic's existing full card on open.
+function renderOpenMicOffGroup(entries, { isToday, selectedDate, now }) {
+  const group = document.createElement('details');
+  group.className = 'group/off mt-4 rounded-xl border border-dashed border-zinc-600 bg-zinc-900/40';
+  if (openMicOffGroupOpenDayName === selectedOpenMicDayName) group.open = true;
+
+  const unconfirmedCount = entries.filter((entry) => entry.isUnconfirmed).length;
+  const summary = document.createElement('summary');
+  summary.className = 'flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden';
+  const label = document.createElement('span');
+  label.className = 'min-w-0 text-sm font-bold text-zinc-300';
+  label.textContent = buildOpenMicOffGroupLabel(entries.length, unconfirmedCount, isToday, selectedDate);
+  const chevron = document.createElement('span');
+  chevron.setAttribute('aria-hidden', 'true');
+  chevron.className = 'shrink-0 text-zinc-500 transition-transform duration-200 group-open/off:rotate-180';
+  chevron.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+  summary.append(label, chevron);
+  group.append(summary);
+
+  group.addEventListener('toggle', () => {
+    openMicOffGroupOpenDayName = group.open ? selectedOpenMicDayName : null;
+  });
+
+  const sorted = [...entries].sort((a, b) => {
+    const timeA = a.upcomingDate instanceof Date && !Number.isNaN(a.upcomingDate.getTime())
+      ? a.upcomingDate.getTime()
+      : Number.POSITIVE_INFINITY;
+    const timeB = b.upcomingDate instanceof Date && !Number.isNaN(b.upcomingDate.getTime())
+      ? b.upcomingDate.getTime()
+      : Number.POSITIVE_INFINITY;
+    if (timeA !== timeB) return timeA - timeB;
+    return a.mic.name.localeCompare(b.mic.name);
+  });
+
+  const list = document.createElement('div');
+  list.className = 'border-t border-zinc-800';
+  sorted.forEach((entry, index) => {
+    const row = document.createElement('details');
+    row.className = index === 0 ? 'group/row' : 'group/row border-t border-zinc-800';
+
+    const rowSummary = document.createElement('summary');
+    rowSummary.className = 'flex cursor-pointer list-none items-center gap-2 px-4 py-2.5 [&::-webkit-details-marker]:hidden';
+    const nameWrap = document.createElement('span');
+    nameWrap.className = 'min-w-0 flex-1';
+    const name = document.createElement('span');
+    name.className = 'block break-words text-sm font-semibold text-zinc-200';
+    name.textContent = entry.mic.name;
+    nameWrap.append(name);
+    if (entry.mic.recurrenceText) {
+      const recurrence = document.createElement('span');
+      recurrence.className = 'block break-words text-[11px] text-zinc-500';
+      recurrence.textContent = entry.mic.recurrenceText;
+      nameWrap.append(recurrence);
+    }
+    const pill = document.createElement('span');
+    pill.className = 'shrink-0 max-w-[45%] whitespace-normal break-words rounded-full border border-amber-400/70 bg-amber-500/15 px-2 py-0.5 text-right text-[11px] font-semibold text-amber-200';
+    pill.textContent = buildOpenMicOffStatusText({
+      upcomingDate: entry.upcomingDate,
+      isUnconfirmed: entry.isUnconfirmed,
+      holidayName: entry.holidayName
+    });
+    const rowChevron = document.createElement('span');
+    rowChevron.setAttribute('aria-hidden', 'true');
+    rowChevron.className = 'shrink-0 text-zinc-600 transition-transform duration-200 group-open/row:rotate-180';
+    rowChevron.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+    rowSummary.append(nameWrap, pill, rowChevron);
+    row.append(rowSummary);
+
+    const body = document.createElement('div');
+    body.className = 'px-4 pb-4';
+    row.append(body);
+
+    row.addEventListener('toggle', () => {
+      if (!row.open) {
+        body.replaceChildren();
+        return;
+      }
+      if (body.childElementCount) return;
+      body.append(renderOpenMicCard(
+        entry.mic,
+        false,
+        isToday,
+        isToday ? getSeattleNow(now).minutesSinceMidnight : null,
+        entry.upcomingDate,
+        selectedDate,
+        entry.isUnconfirmed
+      ));
+    });
+
+    list.append(row);
+  });
+  group.append(list);
+
+  return group;
+}
+
 // Venue-calendar mics ("Select Tuesdays, posted monthly") are typed 'weekly'
 // but only run on the dates the venue has posted, so they are not really every
 // week and must get the exact-date badge like the monthly types. A plain
@@ -3635,18 +3775,37 @@ async function renderOpenMicMapView() {
       upcomingDate: getNextOpenMicOccurrenceDate(mic, selectedDate.date),
       isUnconfirmed: false
     }));
-    const cardsToRender = [
-      ...todays.map((mic) => ({ mic, upcomingDate: null, isUnconfirmed: false })),
-      ...upcomingPreviews.map(({ mic, date, isUnconfirmed }) => ({ mic, upcomingDate: date, isUnconfirmed })),
-      ...holidayOffCards
-    ].sort((a, b) => {
-      const timeA = a.mic.startMinutes ?? a.mic.signupMinutes ?? 9999;
-      const timeB = b.mic.startMinutes ?? b.mic.signupMinutes ?? 9999;
-      if (timeA !== timeB) return timeA - timeB;
-      return a.mic.name.localeCompare(b.mic.name);
-    });
+    const offEntries = [
+      ...upcomingPreviews.map(({ mic, date, isUnconfirmed }) => ({
+        mic,
+        upcomingDate: date,
+        isUnconfirmed,
+        holidayName: null
+      })),
+      ...holidayOffCards.map(({ mic, upcomingDate }) => ({
+        mic,
+        upcomingDate,
+        isUnconfirmed: false,
+        holidayName: selectedHoliday.name
+      }))
+    ];
 
-    // Keep every card in chronological order, including locked monthly previews.
+    if (!selectedDate.isToday && todays.length === 0 && offEntries.length > 0) {
+      openMicMapStatus.textContent = 'No open mics are on this day.';
+      openMicMapStatus.hidden = false;
+    }
+
+    // Full cards are only the mics actually on for the selected day. Everything
+    // else collapses into the off group below them.
+    const cardsToRender = todays
+      .map((mic) => ({ mic, upcomingDate: null, isUnconfirmed: false }))
+      .sort((a, b) => {
+        const timeA = a.mic.startMinutes ?? a.mic.signupMinutes ?? 9999;
+        const timeB = b.mic.startMinutes ?? b.mic.signupMinutes ?? 9999;
+        if (timeA !== timeB) return timeA - timeB;
+        return a.mic.name.localeCompare(b.mic.name);
+      });
+
     cardsToRender.forEach(({ mic, upcomingDate, isUnconfirmed }) => {
       const isNext = nextMic && mic.id === nextMic.id;
       openMicMapList.append(renderOpenMicCard(
@@ -3659,6 +3818,14 @@ async function renderOpenMicMapView() {
         isUnconfirmed
       ));
     });
+
+    if (offEntries.length > 0) {
+      openMicMapList.append(renderOpenMicOffGroup(offEntries, {
+        isToday: selectedDate.isToday,
+        selectedDate: selectedDate.date,
+        now
+      }));
+    }
   } catch (err) {
     if (renderToken !== openMicMapRenderToken) return;
     resetOpenMicSearchChrome();
