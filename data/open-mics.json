@@ -2245,5 +2245,33 @@
     "longitude": -122.377482,
     "signupType": "in-person",
     "contact": "https://instagram.com/engelspub"
+  },
+  {
+    "id": "firemind-brewing-211-w-stewart-ave-puyallup-wa-98371",
+    "name": "Firemind Brewing - Ignite Open Mic",
+    "venue": "Firemind Brewing",
+    "location": "211 W Stewart Ave, Puyallup, WA 98371",
+    "timeSignupStart": "5:30pm/6pm-8pm",
+    "signupDetails": "Sign-up at 5:30 PM.",
+    "monday": "no",
+    "tuesday": "no",
+    "wednesday": "Yes",
+    "thursday": "no",
+    "friday": "no",
+    "saturday": "no",
+    "sunday": "no",
+    "priceForTime": "",
+    "openMicType": "Mix Music Mic / Comedy",
+    "ageRequirement": "All Ages",
+    "requirementsInfo": "Ignite Open Mic, every Wednesday, 6-8 PM, sign-up 5:30 PM. Bring songs, stories, poems, jokes, magic tricks, dad jokes... you name it. Family friendly, house guitar available. Hosted by Dave Hannon and Nicola Linde.",
+    "host": "Dave Hannon and Nicola Linde",
+    "webSignup": "",
+    "recurrenceText": "Every Wednesday",
+    "recurrence": {
+      "type": "weekly",
+      "weekday": "Wednesday"
+    },
+    "latitude": 47.19321,
+    "longitude": -122.295491
   }
 ]
