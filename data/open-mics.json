@@ -2186,7 +2186,7 @@
     "name": "Chandelier Lounge Open Mic Night",
     "venue": "Chandelier Lounge",
     "location": "416 Broadway E, Seattle, WA 98102",
-    "timeSignupStart": "/5pm-7pm",
+    "timeSignupStart": "5pm/5pm-7pm",
     "monday": "no",
     "tuesday": "no",
     "wednesday": "no",
@@ -2196,8 +2196,8 @@
     "sunday": "Yes",
     "priceForTime": "Free",
     "openMicType": "Mix Music Mic / Comedy",
-    "ageRequirement": "",
-    "requirementsInfo": "Open Mic Night every 3rd Sunday of the month, 5 PM - 7 PM, no cover. Live music, poetry and storytelling; stand-up comedy is welcome (confirmed by the venue).",
+    "ageRequirement": "All Ages",
+    "requirementsInfo": "Open Mic Night every 3rd Sunday of the month, 5 PM - 7 PM, no cover. All ages. Live music, poetry and storytelling; stand-up comedy is welcome (confirmed by the venue). Has a regular host.",
     "host": "",
     "contact": "https://instagram.com/chandelierloungeseattle",
     "webSignup": "",
@@ -2209,7 +2209,9 @@
       "nth": 3
     },
     "latitude": 47.622211,
-    "longitude": -122.320827
+    "longitude": -122.320827,
+    "signupType": "in-person",
+    "signupDetails": "Show up at 5 PM and sign up in person."
   },
   {
     "id": "engels-pub-113-5th-ave-s-edmonds-wa-98020",
