@@ -1485,8 +1485,8 @@
     "name": "Bulldog News Open Mic",
     "venue": "Bulldog News",
     "location": "4208 University Way NE, Seattle, WA 98105",
-    "timeSignupStart": "6:00 PM",
-    "signupType": "online",
+    "timeSignupStart": "6:30pm/",
+    "signupType": "in-person",
     "monday": "no",
     "tuesday": "no",
     "wednesday": "no",
@@ -1497,7 +1497,7 @@
     "priceForTime": "Free",
     "openMicType": "VARIETY (MUSIC, COMEDY, ETC.)",
     "ageRequirement": "All Ages",
-    "requirementsInfo": "Open mic for poetry, spoken word, music, and performance. Sign up online via event page.",
+    "requirementsInfo": "Open mic for poetry, spoken word, music, and performance. Sign up in person; sign-up begins at 6:30 PM. Check the Bulldog News events calendar for each Saturday's start time.",
     "host": "Bulldog News",
     "wheelchairAccessible": true,
     "webSignup": "https://www.bulldognews.com/events#TEnGgi",
@@ -1508,7 +1508,8 @@
       "weekday": "Saturday"
     },
     "latitude": 47.658249,
-    "longitude": -122.313123
+    "longitude": -122.313123,
+    "signupDetails": "In-person sign-up to perform begins at 6:30 PM."
   },
   {
     "id": "eleven-eleven-1512-11th-ave-seattle-wa-98122",
