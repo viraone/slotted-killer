@@ -110,8 +110,7 @@ const signupRequested =
   new URLSearchParams(window.location.search).get('signup') === '1';
 // The shared stagetimepnw.com/?signup=1 link now lives on the hosted sign-up page.
 if (signupRequested) window.location.replace(SIGNUP_PAGE_URL);
-const lineupRequested =
-  new URLSearchParams(window.location.search).get('lineup') === '1';
+const lineupRequested = false; // the Rickshaw lineup page is retired: ?lineup=1 no longer opens it
 const addMicRequested =
   new URLSearchParams(window.location.search).get('addmic') === '1';
 const reportRequested =
