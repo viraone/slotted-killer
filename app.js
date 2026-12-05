@@ -3494,7 +3494,7 @@ function renderOpenMicCard(mic, isNext, isToday = true, currentSeattleMinutes = 
   const street = getOpenMicStreet(mic.address, city);
   if (street) {
     const address = document.createElement('p');
-    address.className = 'mt-1 text-sm font-medium leading-5 text-zinc-400';
+    address.className = 'open-mic-street';
     address.textContent = street;
     card.append(address);
   }
