@@ -26,3 +26,7 @@ verify_jwt = false
 verify_jwt = false
 [functions.notify-hosts]
 verify_jwt = false
+
+# Called by the NoCap Edit desktop app with IG_HANDLES_KEY; returns names and Instagram handles only.
+[functions.ig-handles]
+verify_jwt = false
