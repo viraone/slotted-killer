@@ -2301,5 +2301,73 @@
     },
     "latitude": 47.481082,
     "longitude": -122.211728
+  },
+  {
+    "id": "miller-s-4597-tolt-ave-carnation-wa-98014",
+    "name": "Miller's Open Mic",
+    "venue": "Miller's",
+    "location": "4597 Tolt Ave, Carnation, WA 98014",
+    "timeSignupStart": "6pm/6:30pm",
+    "signupType": "in-person",
+    "signupDetails": "Doors open at 5:30 PM. The sign-up sheet goes out at 6 PM sharp; performances start at 6:30 PM.",
+    "monday": "no",
+    "tuesday": "no",
+    "wednesday": "Yes",
+    "thursday": "no",
+    "friday": "no",
+    "saturday": "no",
+    "sunday": "no",
+    "priceForTime": "",
+    "openMicType": "Mix Mic / Comedy allowed",
+    "ageRequirement": "",
+    "requirementsInfo": "Open mic on the last Wednesday of the month. Comedy welcome. Format is 2 songs or 10 minutes. On break in December and January, back in February.",
+    "host": "",
+    "contact": "",
+    "webSignup": "",
+    "recurrenceText": "Last Wednesday of the Month",
+    "recurrence": {
+      "type": "monthly-nth-weekday",
+      "weekday": "Wednesday",
+      "nth": -1,
+      "skipDates": [
+        "2026-12-30",
+        "2027-01-27"
+      ]
+    },
+    "showWhenInactive": true,
+    "latitude": 47.648268,
+    "longitude": -121.914103
+  },
+  {
+    "id": "real-art-tacoma-5412-south-tacoma-way-tacoma-wa-98409",
+    "name": "Real Art Tacoma Open Mic",
+    "venue": "Real Art Tacoma",
+    "location": "5412 South Tacoma Way, Tacoma, WA 98409",
+    "timeSignupStart": "6:30pm/6:30pm-9:30pm",
+    "signupType": "in-person",
+    "signupDetails": "Sign up in person when you show up; arrive around 6:30 PM.",
+    "monday": "no",
+    "tuesday": "Yes",
+    "wednesday": "no",
+    "thursday": "no",
+    "friday": "no",
+    "saturday": "no",
+    "sunday": "no",
+    "priceForTime": "Free",
+    "openMicType": "Mix Mic / Comedy allowed",
+    "ageRequirement": "All Ages",
+    "requirementsInfo": "Free all-ages open mic on the second Tuesday of the month, 6:30-9:30 PM. Stand-up comedians are more than welcome to sign up.",
+    "host": "",
+    "contact": "",
+    "webSignup": "",
+    "recurrenceText": "Every 2nd Tuesday of the Month",
+    "recurrence": {
+      "type": "monthly-nth-weekday",
+      "weekday": "Tuesday",
+      "nth": 2
+    },
+    "showWhenInactive": true,
+    "latitude": 47.207916,
+    "longitude": -122.483808
   }
 ]
