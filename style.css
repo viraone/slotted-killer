@@ -2121,3 +2121,13 @@ html.in-stagetime body { padding-bottom: 1rem; }
 .open-mic-search-row__body .open-mic-countdown { display: block; }
 .open-mic-street, .open-mic-time-line, .open-mic-search-row__street { display: block; margin-top: 4px; color: #e4e4e7; font-size: 16px; font-weight: 500; line-height: 22px; text-wrap: balance; }
 .open-mic-nearby-row__body .open-mic-nearby-row__distance { display: block; margin-top: 4px; }
+
+.nav-label-short { display: none; }
+@media (max-width: 767px) {
+  #siteNav { height: auto; background: #0d3318; border-top: 2px solid #00c805; padding: 4px 6px calc(4px + env(safe-area-inset-bottom)); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  #siteNav .nav-button { flex-direction: row; min-height: 44px; padding: 0; background: transparent; }
+  #siteNav .nav-button svg, #siteNav .nav-label-full { display: none; }
+  #siteNav .nav-label-short { display: inline; }
+  #siteNav .nav-button > span { font-size: 15px; font-weight: 700; line-height: 20px; white-space: nowrap; padding: 6px 16px; border-radius: 999px; }
+  #siteNav .nav-button[aria-current="page"] > span { background: #00c805; color: #000; }
+}
