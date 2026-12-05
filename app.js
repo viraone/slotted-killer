@@ -1838,15 +1838,45 @@ function renderOpenMicSearchResultRow(entry, { highlightId = null, now = new Dat
   const meta = document.createElement('span');
   meta.className = 'open-mic-search-row__meta';
   meta.textContent = [mic.micType, mic.price, mic.ageRequirement].filter(Boolean).join(' · ');
-  body.append(name, meta);
-  const status = renderOpenMicSearchStatusChips(mic, entry, getSeattleNow(now), now);
+  const seattleNow = getSeattleNow(now);
+  const city = getOpenMicCity(mic);
+  const top = document.createElement('span');
+  top.className = 'open-mic-search-row__top';
+  if (city) {
+    const travel = getOpenMicTravelEstimate(mic);
+    top.append(createOpenMicCityLine(city, travel ? travel.distanceMiles : null, 'span'), time);
+    body.append(top, name);
+  } else {
+    top.append(name, time);
+    body.append(top);
+  }
+  const holiday = validDate ? getOpenMicHoliday(validDate) : null;
+  const isOffForHoliday = holiday ? getOpenMicHolidayStatus(mic, validDate) === 'off' : false;
+  if (entry.isToday && validDate && mic.startMinutes !== null && mic.startMinutes !== undefined
+    && !isOffForHoliday && !openMicSearchWasSkippedToday(mic, seattleNow)) {
+    const countdown = document.createElement('span');
+    countdown.className = `open-mic-countdown${mic.startMinutes < seattleNow.minutesSinceMidnight ? ' open-mic-countdown--started' : ''}`;
+    countdown.dataset.start = String(mic.startMinutes);
+    countdown.dataset.day = seattleNow.dayName;
+    countdown.textContent = formatOpenMicCountdown(mic.startMinutes, seattleNow.minutesSinceMidnight);
+    body.append(countdown);
+  }
+  const street = getOpenMicStreet(mic.address, city);
+  if (street) {
+    const streetLine = document.createElement('span');
+    streetLine.className = 'open-mic-search-row__street';
+    streetLine.textContent = street;
+    body.append(streetLine);
+  }
+  body.append(meta);
+  const status = renderOpenMicSearchStatusChips(mic, entry, seattleNow, now);
   if (status) body.append(status);
 
   const chevron = document.createElement('span');
   chevron.className = 'open-mic-search-chevron';
   chevron.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
 
-  toggle.append(time, body, chevron);
+  toggle.append(body, chevron);
   card.append(toggle);
 
   const details = renderOpenMicSearchDetails(mic, validDate, { includePrimaryActions: true });
@@ -1901,20 +1931,30 @@ function renderOpenMicSearchNearby(nearby) {
     const name = document.createElement('span');
     name.className = 'open-mic-nearby-row__name';
     name.textContent = mic.name;
-    const area = document.createElement('span');
-    area.className = 'open-mic-nearby-row__area';
-    area.textContent = getOpenMicCity(mic) || mic.venue || mic.address || 'Area not listed';
-    body.append(name, area);
+    const city = getOpenMicCity(mic);
+    const top = document.createElement('span');
+    top.className = 'open-mic-nearby-row__top';
+    if (city) {
+      top.append(createOpenMicCityLine(city, null, 'span'), time);
+      body.append(top, name);
+    } else {
+      const area = document.createElement('span');
+      area.className = 'open-mic-nearby-row__area';
+      area.textContent = mic.venue || mic.address || 'Area not listed';
+      top.append(name, time);
+      body.append(top, area);
+    }
 
     const distance = document.createElement('span');
     distance.className = 'open-mic-nearby-row__distance';
     distance.textContent = `${Math.round(distanceMiles)} mi`;
+    body.append(distance);
 
     const chevron = document.createElement('span');
     chevron.className = 'open-mic-search-chevron';
     chevron.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
 
-    toggle.append(time, body, distance, chevron);
+    toggle.append(body, chevron);
     card.append(toggle);
 
     const details = renderOpenMicSearchDetails(mic, nearby.date, { includePrimaryActions: true });
@@ -3279,6 +3319,22 @@ function setMicActionContent(button, label, { leading = '', trailing = '' } = {}
   button.replaceChildren(...parts);
 }
 
+function createOpenMicCityLine(city, miles, tagName = 'p') {
+  const cityLine = document.createElement(tagName);
+  cityLine.className = 'open-mic-city';
+  cityLine.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+  const cityName = document.createElement('span');
+  cityName.textContent = city;
+  cityLine.append(cityName);
+  if (miles !== null && miles !== undefined) {
+    const milesLabel = document.createElement('span');
+    milesLabel.className = 'open-mic-city__miles';
+    milesLabel.textContent = `· ${Math.round(miles)} mi`;
+    cityLine.append(milesLabel);
+  }
+  return cityLine;
+}
+
 function renderOpenMicCard(mic, isNext, isToday = true, currentSeattleMinutes = null, upcomingDate = null, selectedDateObj = null, isUnconfirmed = false, isSearchResult = false) {
   const selectedHoliday = selectedDateObj instanceof Date && !Number.isNaN(selectedDateObj.getTime())
     ? getOpenMicHoliday(selectedDateObj)
@@ -3302,7 +3358,7 @@ function renderOpenMicCard(mic, isNext, isToday = true, currentSeattleMinutes = 
   }
 
   const badges = document.createElement('div');
-  badges.className = 'mb-2 flex min-h-5 flex-wrap items-center gap-1.5';
+  badges.className = 'open-mic-badges mb-2 flex min-h-5 flex-wrap items-center gap-1.5';
 
   if (isLockedPreview) {
     if (holidayStatus === 'off') {
@@ -3418,19 +3474,8 @@ function renderOpenMicCard(mic, isNext, isToday = true, currentSeattleMinutes = 
   startTime.textContent = formatMinutesToClock(mic.startMinutes) || 'Time TBD';
   const city = getOpenMicCity(mic);
   if (city) {
-    const cityLine = document.createElement('p');
-    cityLine.className = 'open-mic-city';
-    cityLine.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>';
-    const cityName = document.createElement('span');
-    cityName.textContent = city;
-    cityLine.append(cityName);
     const cityTravel = getOpenMicTravelEstimate(mic);
-    if (cityTravel) {
-      const miles = document.createElement('span');
-      miles.className = 'open-mic-city__miles';
-      miles.textContent = `· ${Math.round(cityTravel.distanceMiles)} mi`;
-      cityLine.append(miles);
-    }
+    const cityLine = createOpenMicCityLine(city, cityTravel ? cityTravel.distanceMiles : null);
     name.classList.add('mt-1');
     headingRow.append(cityLine, startTime);
     card.append(headingRow, name);
@@ -3442,6 +3487,7 @@ function renderOpenMicCard(mic, isNext, isToday = true, currentSeattleMinutes = 
     const countdown = document.createElement('p');
     countdown.className = `open-mic-countdown${mic.startMinutes < currentSeattleMinutes ? ' open-mic-countdown--started' : ''}`;
     countdown.dataset.start = String(mic.startMinutes);
+    countdown.dataset.day = getSeattleNow(new Date()).dayName;
     countdown.textContent = formatOpenMicCountdown(mic.startMinutes, currentSeattleMinutes);
     card.append(countdown);
   }
@@ -3949,15 +3995,26 @@ async function renderOpenMicMapView() {
 // view is open. Only re-render when the computed next mic changes, so a
 // user's manually selected card isn't reset every minute.
 window.setInterval(async () => {
+  const tick = getSeattleNow(new Date());
+  document.querySelectorAll('.open-mic-countdown').forEach((countdown) => {
+    if (countdown.dataset.day !== tick.dayName) {
+      countdown.remove();
+      return;
+    }
+    const start = Number(countdown.dataset.start);
+    countdown.textContent = formatOpenMicCountdown(start, tick.minutesSinceMidnight);
+    countdown.classList.toggle('open-mic-countdown--started', start < tick.minutesSinceMidnight);
+  });
   if (openMicMapSection.hidden) return;
   const now = new Date();
   const seattleNow = getSeattleNow(now);
   if (!selectedOpenMicDayName || selectedOpenMicDayName !== seattleNow.dayName) return;
   try {
     const allMics = filterOpenMicsByType(await loadOpenMicData(), selectedOpenMicType);
-    const { nextMic } = selectOpenMicsForSeattleDate(allMics, now, true);
+    const { todays, nextMic } = selectOpenMicsForSeattleDate(allMics, now, true);
     const nextId = nextMic ? nextMic.id : null;
-    if (nextId !== lastRenderedOpenMicNextId) renderOpenMicMapView();
+    const clockKey = getOpenMicClockKey(todays, seattleNow.minutesSinceMidnight);
+    if (nextId !== lastRenderedOpenMicNextId || clockKey !== lastRenderedOpenMicClockKey) renderOpenMicMapView();
   } catch {
     // Data unavailable; the main render path already surfaces this error.
   }
