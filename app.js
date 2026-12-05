@@ -372,6 +372,18 @@ document.querySelectorAll('.nav-button').forEach((btn) => {
   });
 });
 
+// Inside the StageTime app (?in=stagetime) the site's bottom bar is hidden; these buttons stand in for it.
+if (new URLSearchParams(window.location.search).get('in') === 'stagetime') {
+  document.documentElement.classList.add('in-stagetime');
+}
+document.querySelectorAll('[data-in-app-view]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const navButton = document.querySelector(`.nav-button[data-view="${btn.dataset.inAppView}"]`);
+    if (navButton) navButton.click();
+    window.scrollTo(0, 0);
+  });
+});
+
 openMicLocationButton.addEventListener('click', () => {
   const buttonText = document.getElementById('openMicLocationButtonText');
 

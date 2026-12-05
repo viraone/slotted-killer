@@ -2097,3 +2097,9 @@ body.verification-mode main {
 .open-mic-search-day-heading::after { content: ''; flex: 1; height: 1px; align-self: center; background: #27272a; }
 .open-mic-search-day-heading-name { margin: 0; color: #00C805; font-size: 22px; font-weight: 900; letter-spacing: 0.04em; line-height: 1.2; text-transform: uppercase; }
 .open-mic-search-day-heading-detail { color: #a1a1aa; font-size: 14px; font-weight: 600; white-space: nowrap; }
+
+/* Inside the StageTime app (?in=stagetime): the app has its own bottom tabs, so the site's bar goes. */
+.in-app-only { display: none; }
+html.in-stagetime .in-app-only { display: inline-flex; }
+html.in-stagetime #siteNav { display: none; }
+html.in-stagetime body { padding-bottom: 1rem; }

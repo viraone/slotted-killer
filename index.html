@@ -35,7 +35,7 @@
 
 <body
   class="min-h-screen bg-zinc-950 pb-20 text-zinc-100 antialiased selection:bg-red-600 selection:text-white md:pb-0">
-  <aside
+  <aside id="siteNav"
     class="fixed inset-x-0 bottom-0 z-50 flex h-16 items-center justify-around border-t border-zinc-800 bg-zinc-950/95 px-3 backdrop-blur md:inset-y-0 md:left-0 md:right-auto md:h-screen md:w-64 md:flex-col md:items-stretch md:justify-start md:border-r md:border-t-0 md:px-4 md:py-6">
     <nav class="flex w-full items-center justify-around md:flex-col md:items-stretch md:gap-2"
       aria-label="Primary navigation">
@@ -277,7 +277,11 @@
         <header class="mb-5 rounded-2xl border border-zinc-800 bg-zinc-900/40 p-4 sm:p-5">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
-              <p id="openMicMapEyebrow" class="text-[10px] font-bold uppercase tracking-[0.28em] text-[#00C805]">Open Mics Today</p>
+              <div class="flex items-center justify-between gap-3">
+                <p id="openMicMapEyebrow" class="text-[10px] font-bold uppercase tracking-[0.28em] text-[#00C805]">Open Mics Today</p>
+                <button type="button" data-in-app-view="addmic"
+                  class="in-app-only -my-1 shrink-0 items-center whitespace-nowrap rounded-full border border-[#00C805]/60 px-3 py-1 text-[11px] font-bold text-[#00C805] active:scale-95">+ Add a mic</button>
+              </div>
               <div class="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
                 <h1 id="openmicmap-title" class="text-2xl font-black tracking-tight text-zinc-50 sm:text-3xl"><span
                     id="openMicMapDayLabel">Today</span></h1>
@@ -394,6 +398,8 @@
       </section><!-- openmicmap-section -->
 
       <section id="addmic-section" hidden aria-labelledby="addmic-title" class="min-w-0">
+        <button type="button" data-in-app-view="openmicmap"
+          class="in-app-only mb-3 items-center rounded-full border border-zinc-700 px-4 py-2 text-sm font-bold text-zinc-100 active:scale-95">&larr; Back to open mics</button>
         <header class="addmic-hero mb-6 rounded-2xl border border-zinc-800 p-5 sm:p-7">
           <div class="relative">
             <p class="text-[10px] font-bold uppercase tracking-[0.28em] text-[#00C805]">Submit Your Open Mic</p>
@@ -866,6 +872,8 @@
       </section><!-- addmic-section -->
 
       <section id="report-section" hidden aria-labelledby="report-title" class="min-w-0">
+        <button type="button" data-in-app-view="openmicmap"
+          class="in-app-only mb-3 items-center rounded-full border border-zinc-700 px-4 py-2 text-sm font-bold text-zinc-100 active:scale-95">&larr; Back to open mics</button>
         <header class="addmic-hero mb-6 rounded-2xl border border-zinc-800 p-5 sm:p-7">
           <div class="relative">
             <p class="text-[10px] font-bold uppercase tracking-[0.28em] text-[#00C805]">Report a Change</p>
@@ -1315,9 +1323,9 @@
     }
   </style>
 
-  <link rel="stylesheet" href="style.css?v=20261127d">
+  <link rel="stylesheet" href="style.css?v=20261205a">
 
-  <script src="app.js?v=20261204a"></script>
+  <script src="app.js?v=20261205a"></script>
 </body>
 
 </html>
