@@ -2119,5 +2119,5 @@ html.in-stagetime body { padding-bottom: 1rem; }
 .open-mic-search-row__top, .open-mic-nearby-row__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
 .open-mic-search-row__top .open-mic-search-row__time, .open-mic-nearby-row__top .open-mic-nearby-row__time { flex: none; }
 .open-mic-search-row__body .open-mic-countdown { display: block; }
-.open-mic-street, .open-mic-search-row__street { display: block; margin-top: 4px; color: #e4e4e7; font-size: 16px; font-weight: 500; line-height: 22px; text-wrap: balance; }
+.open-mic-street, .open-mic-time-line, .open-mic-search-row__street { display: block; margin-top: 4px; color: #e4e4e7; font-size: 16px; font-weight: 500; line-height: 22px; text-wrap: balance; }
 .open-mic-nearby-row__body .open-mic-nearby-row__distance { display: block; margin-top: 4px; }

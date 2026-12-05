@@ -3516,7 +3516,7 @@ function renderOpenMicCard(mic, isNext, isToday = true, currentSeattleMinutes = 
   }
 
   const timeLine = document.createElement('p');
-  timeLine.className = 'mt-1 text-sm font-semibold leading-5 text-zinc-400 sm:text-base';
+  timeLine.className = 'open-mic-time-line';
   timeLine.textContent = buildOpenMicTimeLabel(mic);
   card.append(timeLine);
 
