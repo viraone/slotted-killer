@@ -2493,6 +2493,48 @@ function formatCheckedAtDate(dateKey) {
   return `${months[month - 1]} ${day}`;
 }
 
+function groupOpenMicsByClock(mics, minutesNow) {
+  const startOf = (mic) => mic.startMinutes ?? mic.signupMinutes ?? 9999;
+  const upcoming = mics.filter((mic) => startOf(mic) > minutesNow);
+  const timed = upcoming.filter((mic) => startOf(mic) < 9999);
+  const nextStart = timed.length ? Math.min(...timed.map(startOf)) : null;
+  return {
+    nextUp: upcoming.filter((mic) => startOf(mic) === nextStart),
+    justStarted: mics
+      .filter((mic) => startOf(mic) <= minutesNow && minutesNow - startOf(mic) < 60)
+      .sort((a, b) => startOf(b) - startOf(a)),
+    later: upcoming.filter((mic) => startOf(mic) !== nextStart),
+    earlier: mics.filter((mic) => minutesNow - startOf(mic) >= 60)
+  };
+}
+
+function getOpenMicClockKey(mics, minutesNow) {
+  const clock = groupOpenMicsByClock(mics, minutesNow);
+  return [clock.nextUp, clock.justStarted, clock.later, clock.earlier]
+    .map((list) => list.map((mic) => mic.id).join(','))
+    .join('|');
+}
+
+function formatOpenMicCountdown(startMinutes, minutesNow) {
+  if (startMinutes === null || startMinutes === undefined) return '';
+  const diff = startMinutes - minutesNow;
+  if (diff === 0) return 'Starting now';
+  const total = Math.abs(diff);
+  const hours = Math.floor(total / 60);
+  const minutes = total % 60;
+  let length = `${minutes} min`;
+  if (hours > 0) length = minutes ? `${hours} hr ${minutes} min` : `${hours} hr`;
+  return diff > 0 ? `Starts in ${length}` : `Started ${length} ago`;
+}
+
+function getOpenMicStreet(address, city) {
+  const full = String(address || '');
+  if (!city) return full;
+  const at = full.lastIndexOf(`, ${city},`);
+  if (at > 0) return full.slice(0, at).trim();
+  return full.startsWith(`${city},`) ? '' : full;
+}
+
 function selectOpenMicsForSeattleDate(allMics, date, compareCurrentTime) {
   const seattleNow = getSeattleNow(date);
   const { dayName, minutesSinceMidnight } = seattleNow;
@@ -2514,21 +2556,12 @@ function selectOpenMicsForSeattleDate(allMics, date, compareCurrentTime) {
     return a.name.localeCompare(b.name);
   });
 
-  // Highlight rule: before any mic starts, highlight the earliest upcoming
-  // mic. Once mics start, highlight the most recently STARTED one and hold
-  // it until the next start time actually arrives (e.g. the 7:30 mic stays
-  // highlighted until 8:00 sharp). Ties within a start time keep the sort
-  // order above (distance, then name). Time-TBD mics count as latest.
+  // Highlight rule: the next mic that has not started; if none, the one that
+  // started in the last hour. Ties keep the sort order above.
   let nextMic = null;
   if (compareCurrentTime) {
-    const effectiveMinutes = (mic) => mic.startMinutes ?? mic.signupMinutes ?? 9999;
-    const started = todays.filter((mic) => effectiveMinutes(mic) <= minutesSinceMidnight);
-    if (started.length > 0) {
-      const currentTier = effectiveMinutes(started[started.length - 1]);
-      nextMic = started.find((mic) => effectiveMinutes(mic) === currentTier);
-    } else {
-      nextMic = todays[0] || null;
-    }
+    const clock = groupOpenMicsByClock(todays, minutesSinceMidnight);
+    nextMic = clock.nextUp[0] || clock.justStarted[0] || clock.later[0] || null;
   } else {
     nextMic = todays.length > 0 ? todays[0] : null;
   }
@@ -3183,6 +3216,8 @@ function renderOpenMicTonightPanel(mics, nextMic, lastMic) {
       setActiveOpenMic(mic.id);
       const card = document.getElementById(`open-mic-card-${mic.id}`);
       if (!card) return;
+      const fold = card.closest('details');
+      if (fold) fold.open = true;
       card.scrollIntoView({ behavior: 'smooth', block: 'center' });
       card.focus({ preventScroll: true });
     });
@@ -3381,8 +3416,42 @@ function renderOpenMicCard(mic, isNext, isToday = true, currentSeattleMinutes = 
   const startTime = document.createElement('p');
   startTime.className = `shrink-0 text-sm font-black ${isNext && !isLockedPreview ? 'text-[#00C805]' : 'text-zinc-200'}`;
   startTime.textContent = formatMinutesToClock(mic.startMinutes) || 'Time TBD';
-  headingRow.append(name, startTime);
-  card.append(headingRow);
+  const city = getOpenMicCity(mic);
+  if (city) {
+    const cityLine = document.createElement('p');
+    cityLine.className = 'open-mic-city';
+    cityLine.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+    const cityName = document.createElement('span');
+    cityName.textContent = city;
+    cityLine.append(cityName);
+    const cityTravel = getOpenMicTravelEstimate(mic);
+    if (cityTravel) {
+      const miles = document.createElement('span');
+      miles.className = 'open-mic-city__miles';
+      miles.textContent = `· ${Math.round(cityTravel.distanceMiles)} mi`;
+      cityLine.append(miles);
+    }
+    name.classList.add('mt-1');
+    headingRow.append(cityLine, startTime);
+    card.append(headingRow, name);
+  } else {
+    headingRow.append(name, startTime);
+    card.append(headingRow);
+  }
+  if (!isLockedPreview && isToday && currentSeattleMinutes !== null && mic.startMinutes !== null && mic.startMinutes !== undefined) {
+    const countdown = document.createElement('p');
+    countdown.className = `open-mic-countdown${mic.startMinutes < currentSeattleMinutes ? ' open-mic-countdown--started' : ''}`;
+    countdown.dataset.start = String(mic.startMinutes);
+    countdown.textContent = formatOpenMicCountdown(mic.startMinutes, currentSeattleMinutes);
+    card.append(countdown);
+  }
+  const street = getOpenMicStreet(mic.address, city);
+  if (street) {
+    const address = document.createElement('p');
+    address.className = 'mt-1 text-sm font-medium leading-5 text-zinc-400';
+    address.textContent = street;
+    card.append(address);
+  }
 
   const venueIsRedundant = mic.venue
     && mic.name.toLowerCase().includes(mic.venue.toLowerCase());
@@ -3483,14 +3552,8 @@ function renderOpenMicCard(mic, isNext, isToday = true, currentSeattleMinutes = 
     hydrateTripIntelPillWeather(mic, travelBadge.querySelector('[data-trip-pill-weather]'));
   }
 
-  if (mic.address) {
-    const address = document.createElement('p');
-    address.className = 'mt-2 text-base font-medium leading-6 text-zinc-300';
-    address.textContent = mic.address;
-    card.append(address);
-  }
-
   const hasMeta = mic.micType || mic.price || mic.ageRequirement;
+
   if (hasMeta) {
     const metaContainer = document.createElement('div');
     metaContainer.className = 'mt-3 flex flex-wrap items-center gap-2';
@@ -3688,6 +3751,8 @@ function renderOpenMicCard(mic, isNext, isToday = true, currentSeattleMinutes = 
 
 let openMicMapRenderToken = 0;
 let lastRenderedOpenMicNextId = null;
+let lastRenderedOpenMicClockKey = '';
+let openMicEarlierOpen = false;
 
 // Search mode moves the share control into the title row and hides the
 // Next/Last summary, which has nothing to show for search results. The normal
@@ -3697,6 +3762,34 @@ function resetOpenMicSearchChrome() {
   if (openMicSearchShareSlot) openMicSearchShareSlot.replaceChildren();
   const summary = openMicTonightNext.closest('dl');
   if (summary) summary.hidden = false;
+}
+
+function appendOpenMicClockSections(list, clock, buildCard) {
+  const addSection = (label, mics) => {
+    if (!mics.length) return;
+    if (label) {
+      const heading = document.createElement('p');
+      heading.className = 'open-mic-clock-heading';
+      heading.textContent = label;
+      list.append(heading);
+    }
+    mics.forEach((mic) => list.append(buildCard(mic)));
+  };
+  addSection('', clock.nextUp);
+  addSection('Just started', clock.justStarted);
+  addSection('Later today', clock.later);
+  if (!clock.earlier.length) return;
+  const fold = document.createElement('details');
+  fold.className = 'open-mic-earlier';
+  fold.open = openMicEarlierOpen;
+  fold.addEventListener('toggle', () => { openMicEarlierOpen = fold.open; });
+  const summary = document.createElement('summary');
+  summary.textContent = `${clock.earlier.length} earlier ${clock.earlier.length === 1 ? 'mic' : 'mics'}`;
+  const body = document.createElement('div');
+  body.className = 'open-mic-earlier__body';
+  clock.earlier.forEach((mic) => body.append(buildCard(mic)));
+  fold.append(summary, body);
+  list.append(fold);
 }
 
 async function renderOpenMicMapView() {
@@ -3737,6 +3830,8 @@ async function renderOpenMicMapView() {
       selectedDate.isToday
     );
     lastRenderedOpenMicNextId = nextMic ? nextMic.id : null;
+    const minutesNow = getSeattleNow(now).minutesSinceMidnight;
+    lastRenderedOpenMicClockKey = selectedDate.isToday ? getOpenMicClockKey(todays, minutesNow) : '';
     activeOpenMicId = nextMic ? nextMic.id : null;
     const selectedSeattleDate = getSeattleNow(selectedDate.date);
     // A skipped holiday still earns a visible card, even when the mic has
@@ -3776,8 +3871,8 @@ async function renderOpenMicMapView() {
       return;
     }
 
-    if (selectedDate.isToday && !nextMic) {
-      openMicMapStatus.textContent = 'No more open mics scheduled for today.';
+    if (selectedDate.isToday && !todays.some((mic) => (mic.startMinutes ?? mic.signupMinutes ?? 9999) > minutesNow)) {
+      openMicMapStatus.textContent = 'No more mics start today.';
       openMicMapStatus.hidden = false;
     }
 
@@ -3817,18 +3912,20 @@ async function renderOpenMicMapView() {
         return a.mic.name.localeCompare(b.mic.name);
       });
 
-    cardsToRender.forEach(({ mic, upcomingDate, isUnconfirmed }) => {
-      const isNext = nextMic && mic.id === nextMic.id;
-      openMicMapList.append(renderOpenMicCard(
-        mic,
-        isNext,
-        selectedDate.isToday,
-        selectedDate.isToday ? getSeattleNow(now).minutesSinceMidnight : null,
-        upcomingDate,
-        selectedDate.date,
-        isUnconfirmed
-      ));
-    });
+    const buildDayCard = (mic) => renderOpenMicCard(
+      mic,
+      Boolean(nextMic && mic.id === nextMic.id),
+      selectedDate.isToday,
+      selectedDate.isToday ? minutesNow : null,
+      null,
+      selectedDate.date,
+      false
+    );
+    if (selectedDate.isToday) {
+      appendOpenMicClockSections(openMicMapList, groupOpenMicsByClock(todays, minutesNow), buildDayCard);
+    } else {
+      cardsToRender.forEach(({ mic }) => openMicMapList.append(buildDayCard(mic)));
+    }
 
     if (offEntries.length > 0) {
       openMicMapList.append(renderOpenMicOffGroup(offEntries, {

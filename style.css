@@ -2103,3 +2103,15 @@ body.verification-mode main {
 html.in-stagetime .in-app-only { display: inline-flex; }
 html.in-stagetime #siteNav { display: none; }
 html.in-stagetime body { padding-bottom: 1rem; }
+
+.open-mic-city { display: flex; flex-wrap: wrap; align-items: center; column-gap: 6px; min-width: 0; color: #38bdf8; font-size: 20px; font-weight: 900; line-height: 1.2; letter-spacing: 0.02em; text-transform: uppercase; }
+.open-mic-city svg { flex: none; width: 18px; height: 18px; }
+.open-mic-city__miles { color: #bae6fd; font-size: 13px; font-weight: 700; text-transform: none; white-space: nowrap; }
+.open-mic-countdown { margin-top: 4px; color: #4ade80; font-size: 14px; font-weight: 800; }
+.open-mic-countdown--started { color: #fbbf24; }
+.open-mic-clock-heading { padding-top: 4px; color: #a1a1aa; font-size: 12px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; }
+.open-mic-earlier > summary { cursor: pointer; list-style: none; border: 1px dashed #3f3f46; border-radius: 12px; padding: 14px; text-align: center; color: #d4d4d8; font-size: 14px; font-weight: 700; }
+.open-mic-earlier > summary::-webkit-details-marker { display: none; }
+.open-mic-earlier > summary::after { content: ' \25BE'; }
+.open-mic-earlier[open] > summary::after { content: ' \25B4'; }
+.open-mic-earlier__body { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
