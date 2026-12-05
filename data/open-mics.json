@@ -921,10 +921,17 @@
     "recurrenceText": "Every Friday",
     "recurrence": {
       "type": "weekly",
-      "weekday": "Friday"
+      "weekday": "Friday",
+      "skipDates": [
+        "2026-12-11"
+      ],
+      "additionalDates": [
+        "2026-12-12"
+      ]
     },
     "latitude": 47.705273,
-    "longitude": -122.354452
+    "longitude": -122.354452,
+    "showWhenInactive": true
   },
   {
     "id": "post-pike-georgetown-5701-airport-wy-s-seattle-wa-98108",
