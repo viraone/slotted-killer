@@ -2411,5 +2411,42 @@
     },
     "latitude": 47.612966,
     "longitude": -122.30614
+  },
+  {
+    "id": "tim-noah-thumbnail-theater-1211-4th-st-snohomish-wa-98290",
+    "name": "Thumbnail Theater Friday Night Open Mic",
+    "venue": "Tim Noah Thumbnail Theater",
+    "location": "1211 4th St, Snohomish, WA 98290",
+    "timeSignupStart": "6:30pm/7:30pm",
+    "signupType": "in-person",
+    "signupDetails": "Doors open at 6:30 PM. Sign up in person between 6:30 and 7:15 PM; slots are usually full by about 7:05 PM.",
+    "monday": "no",
+    "tuesday": "no",
+    "wednesday": "no",
+    "thursday": "no",
+    "friday": "Yes",
+    "saturday": "no",
+    "sunday": "no",
+    "priceForTime": "Free ($5 suggested donation)",
+    "openMicType": "Mix Mic / Comedy allowed",
+    "ageRequirement": "All Ages",
+    "requirementsInfo": "All ages and family friendly, no profanity. Stand-up and spoken word welcome. 8 minutes max per act, including intro and banter. Live performance only, no tracks. Dec 18, 2026: all acoustic in the Gold Room off the lobby (comedy still OK). Dec 25, 2026: closed, the mic moves to Saturday, Dec 26.",
+    "website": "https://www.thumbnailtheater.org/",
+    "phone": "360-568-9412",
+    "contact": "",
+    "webSignup": "",
+    "recurrenceText": "Every Friday",
+    "recurrence": {
+      "type": "weekly",
+      "weekday": "Friday",
+      "skipDates": [
+        "2026-12-25"
+      ],
+      "additionalDates": [
+        "2026-12-26"
+      ]
+    },
+    "latitude": 47.915973,
+    "longitude": -122.097197
   }
 ]
