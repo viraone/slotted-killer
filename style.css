@@ -2114,7 +2114,7 @@ html.in-stagetime body { padding-bottom: 1rem; }
 .open-mic-city__pin--pulse::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid #ff3b30; animation: open-mic-pin-pulse 1.6s ease-out infinite; }
 @keyframes open-mic-pin-pulse { from { transform: scale(1); opacity: .8; } to { transform: scale(1.6); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .open-mic-city__pin--pulse::after { animation: none; } }
-.open-mic-city__hint { flex-basis: 100%; display: inline-block; width: fit-content; background: #ff3b30; color: #fff; font-size: 12px; font-weight: 500; border-radius: 6px; padding: 3px 8px; text-transform: none; letter-spacing: normal; }
+.open-mic-city__hint { flex-basis: 100%; display: inline-block; max-width: max-content; background: #ff3b30; color: #fff; font-size: 12px; font-weight: 500; border-radius: 6px; padding: 3px 8px; text-transform: none; letter-spacing: normal; }
 .open-mic-badges:empty { display: none; }
 .open-mic-countdown { margin-top: 4px; color: #4ade80; font-size: 14px; font-weight: 800; }
 .open-mic-countdown--started { color: #fbbf24; }
