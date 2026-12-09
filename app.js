@@ -384,7 +384,23 @@ document.querySelectorAll('[data-in-app-view]').forEach((btn) => {
   });
 });
 
-openMicLocationButton.addEventListener('click', () => {
+function hasSeenDistancePinHint() {
+  try {
+    return localStorage.getItem('stagetimeDistancePinSeen') === '1';
+  } catch {
+    return false;
+  }
+}
+
+function markDistancePinHintSeen() {
+  try {
+    localStorage.setItem('stagetimeDistancePinSeen', '1');
+  } catch {
+  }
+}
+
+function toggleOpenMicDistance() {
+  markDistancePinHintSeen();
   const buttonText = document.getElementById('openMicLocationButtonText');
 
   // Toggle OFF if already active
@@ -424,7 +440,9 @@ openMicLocationButton.addEventListener('click', () => {
     },
     { enableHighAccuracy: true, timeout: 10000 }
   );
-});
+}
+
+openMicLocationButton.addEventListener('click', toggleOpenMicDistance);
 
 // --- Open Mic Map ---
 const OPEN_MIC_JSON_URL = 'data/open-mics.json';
@@ -3319,10 +3337,29 @@ function setMicActionContent(button, label, { leading = '', trailing = '' } = {}
   button.replaceChildren(...parts);
 }
 
-function createOpenMicCityLine(city, miles, tagName = 'p') {
+function createOpenMicCityLine(city, miles, tagName = 'p', options = {}) {
+  const svgMarkup = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>';
   const cityLine = document.createElement(tagName);
   cityLine.className = 'open-mic-city';
-  cityLine.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+  const showHint = options.pinAsButton === true && !userOpenMicLocation && !hasSeenDistancePinHint();
+  if (options.pinAsButton === true) {
+    cityLine.classList.add('open-mic-city--button');
+  } else {
+    cityLine.innerHTML = svgMarkup;
+  }
+  if (options.pinAsButton === true) {
+    const pin = document.createElement('button');
+    pin.type = 'button';
+    pin.className = 'open-mic-city__pin';
+    if (showHint) pin.classList.add('open-mic-city__pin--pulse');
+    pin.setAttribute('aria-label', userOpenMicLocation ? 'Hide distance' : 'Show distance');
+    pin.innerHTML = svgMarkup;
+    pin.addEventListener('click', (event) => {
+      event.stopPropagation();
+      toggleOpenMicDistance();
+    });
+    cityLine.append(pin);
+  }
   const cityName = document.createElement('span');
   cityName.textContent = city;
   cityLine.append(cityName);
@@ -3331,6 +3368,12 @@ function createOpenMicCityLine(city, miles, tagName = 'p') {
     milesLabel.className = 'open-mic-city__miles';
     milesLabel.textContent = `· ${Math.round(miles)} mi`;
     cityLine.append(milesLabel);
+  }
+  if (showHint) {
+    const hint = document.createElement('span');
+    hint.className = 'open-mic-city__hint';
+    hint.textContent = 'Tap for distance';
+    cityLine.append(hint);
   }
   return cityLine;
 }
@@ -3475,7 +3518,7 @@ function renderOpenMicCard(mic, isNext, isToday = true, currentSeattleMinutes = 
   const city = getOpenMicCity(mic);
   if (city) {
     const cityTravel = getOpenMicTravelEstimate(mic);
-    const cityLine = createOpenMicCityLine(city, cityTravel ? cityTravel.distanceMiles : null);
+    const cityLine = createOpenMicCityLine(city, cityTravel ? cityTravel.distanceMiles : null, 'p', { pinAsButton: true });
     name.classList.add('mt-1');
     headingRow.append(cityLine, startTime);
     card.append(headingRow, name);
