@@ -2448,5 +2448,38 @@
     },
     "latitude": 47.915973,
     "longitude": -122.097197
+  },
+  {
+    "id": "boon-boona-coffee-724-s-3rd-st-renton-wa-98057",
+    "name": "Boon Boona Poetry Night: Forgotten Words",
+    "venue": "Boon Boona Coffee",
+    "location": "724 S 3rd St, Renton, WA 98057",
+    "timeSignupStart": "5:30pm/6pm-8pm",
+    "signupType": "",
+    "signupDetails": "Sign-ups start at 5:30 PM.",
+    "monday": "no",
+    "tuesday": "no",
+    "wednesday": "no",
+    "thursday": "no",
+    "friday": "Yes",
+    "saturday": "no",
+    "sunday": "no",
+    "priceForTime": "",
+    "openMicType": "Poetry Night / Comedy allowed",
+    "ageRequirement": "",
+    "requirementsInfo": "Poetry night, theme: Forgotten Words. Stand-up comedy is welcome (confirmed by the venue).",
+    "host": "",
+    "contact": "",
+    "webSignup": "",
+    "recurrenceText": "One Night · Fri, Dec 11",
+    "recurrence": {
+      "type": "one-time",
+      "weekday": "Friday",
+      "additionalDates": [
+        "2026-12-11"
+      ]
+    },
+    "latitude": 47.479753,
+    "longitude": -122.207113
   }
 ]
