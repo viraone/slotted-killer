@@ -2483,5 +2483,40 @@
     },
     "latitude": 47.479753,
     "longitude": -122.207113
+  },
+  {
+    "id": "lucky-dime-1618-hewitt-ave-everett-wa-98201",
+    "name": "Lucky Dime Open Mic",
+    "venue": "Lucky Dime",
+    "location": "1618 Hewitt Ave, Everett, WA 98201",
+    "timeSignupStart": "7pm/7pm-11pm",
+    "signupType": "in-person",
+    "signupDetails": "Sign-ups at 7 PM.",
+    "monday": "no",
+    "tuesday": "no",
+    "wednesday": "Yes",
+    "thursday": "no",
+    "friday": "no",
+    "saturday": "no",
+    "sunday": "no",
+    "priceForTime": "",
+    "openMicType": "Variety / All Talents Welcome",
+    "ageRequirement": "",
+    "requirementsInfo": "Open mic on the 1st and 3rd Wednesday of the month, 7-11 PM. Stand-up comedians welcome, along with poetry, music, spoken word and more. Performers get 2 to 3 songs or 5 to 10 minutes, depending on the number of sign-ups.",
+    "host": "",
+    "contact": "",
+    "webSignup": "",
+    "recurrenceText": "Every 1st & 3rd Wednesday",
+    "recurrence": {
+      "type": "monthly-multiple-nth-weekdays",
+      "weekday": "Wednesday",
+      "nth": [
+        1,
+        3
+      ]
+    },
+    "showWhenInactive": true,
+    "latitude": 47.979223,
+    "longitude": -122.20832
   }
 ]
