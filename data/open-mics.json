@@ -819,10 +819,16 @@
     "recurrence": {
       "type": "monthly-nth-weekday",
       "weekday": "Wednesday",
-      "nth": -1
+      "nth": -1,
+      "additionalDates": [
+        "2026-12-23"
+      ]
     },
     "latitude": 47.250237,
-    "longitude": -122.444162
+    "longitude": -122.444162,
+    "hostSchedule": {
+      "2026-12-23": "Kylee Ann, Erica Tausch & Rachael Washington"
+    }
   },
   {
     "id": "slip-gallery-2301-1st-ave-seattle-wa-98121",
