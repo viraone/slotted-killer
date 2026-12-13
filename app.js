@@ -2101,6 +2101,7 @@ function renderOpenMicSearchResults(allMics, now) {
   const title = dayLabel && cityTitle === 'Search results' && !compactOpenMicSearchText(query) ? dayLabel : cityTitle;
   openMicMapDayLabel.textContent = title;
   openMicMapDateLabel.replaceChildren();
+  openMicLocationStatus.classList.add('text-left');
 
   const dayNamesInOrder = [];
   entries.forEach(({ date }) => {
@@ -3891,6 +3892,7 @@ async function renderOpenMicMapView() {
   const selectedDateParts = getSeattleNow(selectedDate.date);
   openMicMapDayLabel.textContent = selectedDateParts.dayName;
   openMicMapDateLabel.textContent = formatSeattleCalendarDate(selectedDate.date);
+  openMicLocationStatus.classList.remove('text-left');
   openMicTonightTitle.textContent = `${selectedDateParts.dayName}'s Mics`;
   if (openMicMapEyebrow) openMicMapEyebrow.textContent = buildOpenMicEyebrowText(selectedDate.isToday, now);
   if (openMicTonightEyebrow) openMicTonightEyebrow.textContent = 'Selected day';
