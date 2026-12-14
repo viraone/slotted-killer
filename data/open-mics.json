@@ -450,7 +450,10 @@
     "longitude": -122.320449,
     "showWhenInactive": true,
     "signupType": "both",
-    "signupDetails": "Walk-in draw 6:00-6:45 PM for one of 15 3-minute spots, or submit your availability online (5-minute set) on the venue's open mic page. Online signups open on the 21st for the following month. Signing up doesn't guarantee a spot."
+    "signupDetails": "Walk-in draw 6:00-6:45 PM for one of 15 3-minute spots, or submit your availability online (5-minute set) on the venue's open mic page. Online signups open on the 21st for the following month. Signing up doesn't guarantee a spot.",
+    "hostSchedule": {
+      "2026-12-15": "Lucy Tollefson"
+    }
   },
   {
     "id": "mountain-room-bar-3100-airport-way-s-seattle-wa-98134",
