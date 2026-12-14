@@ -2520,5 +2520,38 @@
     "showWhenInactive": true,
     "latitude": 47.979223,
     "longitude": -122.20832
+  },
+  {
+    "id": "katt-s-meow-katt-s-westside-stories-100-s-barker-st-mount-vernon-wa-98273",
+    "name": "Katt's Meow",
+    "venue": "Katt's Westside Stories",
+    "location": "100 S Barker St, Mount Vernon, WA 98273",
+    "timeSignupStart": "8pm/8:30pm",
+    "signupType": "in-person",
+    "signupDetails": "Booked sets, open mic afterward. Sign up in person beginning at 8pm, or message Ben Menard on Facebook.",
+    "monday": "no",
+    "tuesday": "no",
+    "wednesday": "REQ. ->",
+    "thursday": "no",
+    "friday": "no",
+    "saturday": "no",
+    "sunday": "no",
+    "priceForTime": "Free",
+    "openMicType": "Comedy",
+    "ageRequirement": "21+",
+    "requirementsInfo": "Katt's Meow stand-up open mic. Every 2nd Wednesday. Sign-up 8:00 PM, show 8:30 PM. 5 minute sets. Any topic from your life is cool, just don't be a jerk about other people; no divisive politics or religion (venue owner's rule). Hosted by Ben Menard.",
+    "host": "Ben Menard",
+    "contact": "https://www.facebook.com/bcmenard/",
+    "webSignup": "",
+    "wheelchairAccessible": true,
+    "showWhenInactive": true,
+    "recurrenceText": "Every 2nd Wednesday",
+    "recurrence": {
+      "type": "monthly-nth-weekday",
+      "weekday": "Wednesday",
+      "nth": 2
+    },
+    "latitude": 48.421649,
+    "longitude": -122.344633
   }
 ]
