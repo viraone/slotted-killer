@@ -1209,7 +1209,10 @@
     "recurrenceText": "Every Monday",
     "recurrence": {
       "type": "weekly",
-      "weekday": "Monday"
+      "weekday": "Monday",
+      "skipDates": [
+        "2026-12-14"
+      ]
     },
     "latitude": 47.614624,
     "longitude": -122.346296
