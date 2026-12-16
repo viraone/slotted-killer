@@ -5836,12 +5836,25 @@ async function refreshAdminAuthorization(session) {
 
   const email = session.user.email;
   let authorized = false;
+  let checkFailed = false;
   try {
     const { data, error } = await supabaseClient.rpc('is_app_admin');
     if (error) throw error;
     authorized = data === true;
   } catch (err) {
+    checkFailed = true;
     console.error('Unable to check admin access:', err);
+  }
+
+  // A transient failure (network blip, slow response) is not a "not an admin"
+  // answer — keep the session alive instead of forcing a fresh sign-in.
+  if (checkFailed) {
+    if (adminIsAuthorized) return true;
+    showAdminSignInMessage(
+      'Could not verify admin access just now — you are still signed in. Try refreshing.',
+      true
+    );
+    return false;
   }
 
   adminIsAuthorized = authorized;
