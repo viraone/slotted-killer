@@ -2630,5 +2630,35 @@
     "showWhenInactive": true,
     "latitude": 48.119678,
     "longitude": -123.43235
+  },
+  {
+    "id": "rhubarb-16202-64th-st-e-sumner-wa-98390",
+    "name": "Rhubarb – Friday Open Mic",
+    "venue": "Rhubarb",
+    "location": "16202 64th St E, Sumner, WA 98390",
+    "timeSignupStart": "6pm/6:30pm-10pm",
+    "signupType": "in-person",
+    "signupDetails": "Sign up in person at the venue starting at 6 PM. The mic starts around 6:30 PM.",
+    "monday": "no",
+    "tuesday": "no",
+    "wednesday": "no",
+    "thursday": "no",
+    "friday": "Yes",
+    "saturday": "no",
+    "sunday": "no",
+    "priceForTime": "Free",
+    "openMicType": "Mix Music Mic / Comedy",
+    "ageRequirement": "All Ages",
+    "requirementsInfo": "Weekly Friday open mic, 6:30-10 PM. Stand-up comedy welcome (venue confirmed). Musicians get 3 songs; comedians get about 5 minutes. Free and all ages. Hosted by Brian Olver and Kris McEwan.",
+    "host": "Brian Olver and Kris McEwan",
+    "webSignup": "",
+    "recurrenceText": "Every Friday",
+    "recurrence": {
+      "type": "weekly",
+      "weekday": "Friday"
+    },
+    "showWhenInactive": true,
+    "latitude": 47.199007,
+    "longitude": -122.213167
   }
 ]
