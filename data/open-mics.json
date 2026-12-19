@@ -925,7 +925,7 @@
     "priceForTime": "Free",
     "openMicType": "Comedy",
     "ageRequirement": "",
-    "requirementsInfo": "Comedy open mic",
+    "requirementsInfo": "Comedy open mic. Dec 25, 2026: Christmas Day open mic and food drive for the Ballard Food Bank, 7-9 PM. Free show, with karaoke to follow. Bring a nonperishable food donation if you can.",
     "contact": "https://www.instagram.com/therickshawhaha/",
     "webSignup": "https://stagetimepnw.tapandlaunch.com",
     "recurrenceText": "Every Friday",
@@ -941,7 +941,13 @@
     },
     "latitude": 47.705273,
     "longitude": -122.354452,
-    "showWhenInactive": true
+    "showWhenInactive": true,
+    "holidayConfirmed": {
+      "2026-12-25": {
+        "confirmedOn": "2026-12-19",
+        "source": "venue-post"
+      }
+    }
   },
   {
     "id": "post-pike-georgetown-5701-airport-wy-s-seattle-wa-98108",
