@@ -1498,7 +1498,10 @@
     "recurrenceText": "Every Saturday",
     "recurrence": {
       "type": "weekly",
-      "weekday": "Saturday"
+      "weekday": "Saturday",
+      "skipDates": [
+        "2026-12-19"
+      ]
     },
     "latitude": 47.658249,
     "longitude": -122.313123,
