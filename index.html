@@ -303,21 +303,24 @@
                 </svg>
                 <span class="tracking-tight">Buy Me a Coffee</span>
               </a>
-              <button id="openMicLocationButton" type="button"
-                class="group w-full sm:w-auto inline-flex justify-center items-center gap-2 rounded-full bg-[#00C805] px-4 py-2 text-xs font-black text-black shadow-[0_0_20px_rgba(0,200,5,0.45)] transition-all duration-200 hover:scale-105 hover:bg-[#00E006] hover:shadow-[0_0_28px_rgba(0,200,5,0.7)] active:scale-95 focus:outline-none cursor-pointer disabled:cursor-not-allowed disabled:opacity-50">
-                <svg class="h-3.5 w-3.5 text-black stroke-[2.5] transition group-hover:rotate-90" viewBox="0 0 24 24"
-                  fill="none" stroke="currentColor">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <line x1="22" y1="12" x2="18" y2="12"></line>
-                  <line x1="6" y1="12" x2="2" y2="12"></line>
-                  <line x1="12" y1="6" x2="12" y2="2"></line>
-                  <line x1="12" y1="22" x2="12" y2="18"></line>
-                </svg>
-                <span id="openMicLocationButtonText" class="tracking-tight">Show Distance</span>
-              </button>
+              <div class="relative w-full sm:w-auto">
+                <button id="openMicLocationButton" type="button"
+                  class="group w-full sm:w-auto inline-flex justify-center items-center gap-2 rounded-full bg-[#00C805] px-4 py-2 text-xs font-black text-black shadow-[0_0_20px_rgba(0,200,5,0.45)] transition-all duration-200 hover:scale-105 hover:bg-[#00E006] hover:shadow-[0_0_28px_rgba(0,200,5,0.7)] active:scale-95 focus:outline-none cursor-pointer disabled:cursor-not-allowed disabled:opacity-50">
+                  <svg class="h-3.5 w-3.5 text-black stroke-[2.5] transition group-hover:rotate-90" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="22" y1="12" x2="18" y2="12"></line>
+                    <line x1="6" y1="12" x2="2" y2="12"></line>
+                    <line x1="12" y1="6" x2="12" y2="2"></line>
+                    <line x1="12" y1="22" x2="12" y2="18"></line>
+                  </svg>
+                  <span id="openMicLocationButtonText" class="tracking-tight">Show Distance</span>
+                </button>
+                <span id="openMicLocationPointer" aria-hidden="true" class="pointer-events-none absolute left-1/2 top-full z-10 mt-1 h-3 w-3 -translate-x-1/2 rotate-45 border-l border-t border-[#00C805]/60 bg-zinc-900"></span>
               </div>
-              <p id="openMicLocationStatus" class="mt-2.5 text-[15px] font-semibold text-zinc-100 leading-snug text-balance" role="status" aria-live="polite">
-                👆 Tap Show Distance to see how far each mic is.</p>
+              </div>
+              <p id="openMicLocationStatus" class="mt-2.5 inline-block rounded-lg border border-[#00C805]/60 bg-zinc-900 px-3 py-1.5 text-sm font-semibold text-zinc-100 leading-snug text-balance" role="status" aria-live="polite">
+                Tap Show Distance to see how far each mic is.</p>
             </div>
           </div>
 
@@ -1358,7 +1361,7 @@
 
   <link rel="stylesheet" href="style.css?v=20261208a">
 
-  <script src="app.js?v=20261222b"></script>
+  <script src="app.js?v=20261222c"></script>
 </body>
 
 </html>

@@ -473,7 +473,7 @@ function toggleOpenMicDistance() {
     userOpenMicLocation = null;
     openMicReachabilityRequests.clear();
     buttonText.textContent = 'Show Distance';
-    openMicLocationStatus.textContent = '👆 Tap Show Distance to see how far each mic is.';
+    openMicLocationStatus.textContent = 'Tap Show Distance to see how far each mic is.';
     renderOpenMicMapView();
     return;
   }
