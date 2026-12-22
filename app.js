@@ -384,6 +384,66 @@ document.querySelectorAll('[data-in-app-view]').forEach((btn) => {
   });
 });
 
+function formatListUpdateSummary(commitDates, nowMs) {
+  if (!Array.isArray(commitDates)) return '';
+  const dayMs = 24 * 60 * 60 * 1000;
+  const times = commitDates
+    .map((value) => Date.parse(value))
+    .filter((time) => Number.isFinite(time) && time <= nowMs && time >= nowMs - 7 * dayMs);
+  if (!times.length) return '';
+  const dayKey = (ms) => new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit'
+  }).format(new Date(ms));
+  const latest = Math.max(...times);
+  const dayDiff = Math.round((Date.parse(dayKey(nowMs)) - Date.parse(dayKey(latest))) / dayMs);
+  let when = 'Updated ' + new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric'
+  }).format(new Date(latest));
+  if (dayDiff === 0) when = 'Updated today';
+  if (dayDiff === 1) when = 'Updated yesterday';
+  const count = times.length;
+  return when + ' \u00b7 ' + count + (count === 1 ? ' update' : ' updates') + ' this week';
+}
+
+function loadListUpdateSummary() {
+  const line = document.getElementById('openMicListUpdateLine');
+  if (!line || typeof fetch !== 'function') return;
+  const show = (dates) => {
+    const text = formatListUpdateSummary(dates, Date.now());
+    if (!text) return;
+    line.textContent = '\u2713 ' + text;
+    line.hidden = false;
+  };
+  const cacheKey = 'stagetimeListUpdates';
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(cacheKey) || 'null');
+    if (cached && Array.isArray(cached.dates) && Date.now() - cached.at < 60 * 60 * 1000) {
+      show(cached.dates);
+      return;
+    }
+  } catch (error) {
+    console.warn('List update cache unreadable', error);
+  }
+  const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+  const url = 'https://api.github.com/repos/viraone/slotted-killer/commits?path=data/open-mics.json&per_page=100&since=' + encodeURIComponent(since);
+  fetch(url, { headers: { Accept: 'application/vnd.github+json' } })
+    .then((response) => (response.ok ? response.json() : Promise.reject(new Error('GitHub replied ' + response.status))))
+    .then((commits) => {
+      const dates = Array.isArray(commits)
+        ? commits.map((item) => item && item.commit && item.commit.committer && item.commit.committer.date).filter(Boolean)
+        : [];
+      try {
+        sessionStorage.setItem(cacheKey, JSON.stringify({ at: Date.now(), dates }));
+      } catch (error) {
+        console.warn('List update cache not saved', error);
+      }
+      show(dates);
+    })
+    .catch((error) => console.warn('List update line unavailable', error));
+}
+
+loadListUpdateSummary();
+
 function hasSeenDistancePinHint() {
   try {
     return localStorage.getItem('stagetimeDistancePinSeen') === '1';
