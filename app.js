@@ -30,6 +30,11 @@ const openMicMapDayLabel = document.getElementById('openMicMapDayLabel');
 const openMicMapDateLabel = document.getElementById('openMicMapDateLabel');
 const openMicDayButtons = document.querySelectorAll('.open-mic-day-button');
 const openMicTypeButtons = document.querySelectorAll('.open-mic-type-button');
+const openMicTypeToggle = document.getElementById('openMicTypeToggle');
+const openMicTypeMenu = document.getElementById('openMicTypeMenu');
+const openMicTypeLabel = document.getElementById('openMicTypeLabel');
+const openMicTypeCount = document.getElementById('openMicTypeCount');
+const openMicTypeCountItems = document.querySelectorAll('[data-open-mic-type-count]');
 const openMicLocationButton = document.getElementById('openMicLocationButton');
 const openMicLocationStatus = document.getElementById('openMicLocationStatus');
 const openMicMapStatus = document.getElementById('openMicMapStatus');
@@ -552,9 +557,27 @@ openMicDayButtons.forEach((button) => {
 openMicTypeButtons.forEach((button) => {
   button.addEventListener('click', () => {
     selectedOpenMicType = button.dataset.openMicType;
+    setOpenMicTypeMenuOpen(false);
     renderOpenMicMapView();
+    if (openMicTypeToggle) openMicTypeToggle.focus();
   });
 });
+
+if (openMicTypeToggle && openMicTypeMenu) {
+  openMicTypeToggle.addEventListener('click', () => {
+    setOpenMicTypeMenuOpen(openMicTypeMenu.hidden);
+  });
+  document.addEventListener('click', (event) => {
+    if (openMicTypeMenu.hidden) return;
+    if (openMicTypeToggle.contains(event.target) || openMicTypeMenu.contains(event.target)) return;
+    setOpenMicTypeMenuOpen(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || openMicTypeMenu.hidden) return;
+    setOpenMicTypeMenuOpen(false);
+    openMicTypeToggle.focus();
+  });
+}
 
 if (openMicSearchInput && openMicSearchClear && openMicSearchSuggestions) {
   openMicSearchQuery = (new URLSearchParams(window.location.search).get('city') || '').slice(0, 60);
@@ -1032,6 +1055,7 @@ function updateOpenMicTypeFilter(selectedType) {
     button.classList.toggle('text-zinc-400', !isSelected);
     button.classList.toggle('font-bold', !isSelected);
   });
+  if (openMicTypeLabel) openMicTypeLabel.textContent = getOpenMicTypeFilterLabel(selectedType);
 }
 
 // Buckets the free-text openMicType field into the filter categories. There is
@@ -1043,6 +1067,57 @@ function classifyOpenMicCategory(micType) {
   if (!text) return null;
   const mentionsOtherTalent = /music|variety|mix|anything|talent|voice/.test(text);
   return mentionsOtherTalent ? 'variety' : 'comedy';
+}
+
+function getOpenMicTypeFilterLabel(type) {
+  if (type === 'comedy') return 'Comedy only';
+  if (type === 'variety') return 'Mix music';
+  return 'All mics';
+}
+
+function countOpenMicsByCategory(mics) {
+  if (!Array.isArray(mics)) return { all: 0, comedy: 0, variety: 0 };
+  let comedy = 0;
+  let variety = 0;
+  mics.forEach((mic) => {
+    const category = classifyOpenMicCategory(mic.micType);
+    if (category === 'comedy') comedy += 1;
+    else if (category === 'variety') variety += 1;
+  });
+  return { all: mics.length, comedy, variety };
+}
+
+function formatOpenMicTypeCount(count) {
+  if (typeof count !== 'number' || !Number.isFinite(count) || count < 0) return '';
+  return `· ${count} ${count === 1 ? 'mic' : 'mics'}`;
+}
+
+function setOpenMicTypeMenuOpen(isOpen) {
+  if (!openMicTypeToggle || !openMicTypeMenu) return;
+  openMicTypeMenu.hidden = !isOpen;
+  openMicTypeToggle.setAttribute('aria-expanded', String(Boolean(isOpen)));
+}
+
+function updateOpenMicTypeCounts(counts) {
+  if (!counts) {
+    if (openMicTypeCount) openMicTypeCount.textContent = '';
+    openMicTypeCountItems.forEach((element) => {
+      element.textContent = '';
+    });
+    return;
+  }
+  const key = selectedOpenMicType === 'comedy' || selectedOpenMicType === 'variety'
+    ? selectedOpenMicType
+    : 'all';
+  if (openMicTypeCount) openMicTypeCount.textContent = formatOpenMicTypeCount(counts[key]);
+  openMicTypeCountItems.forEach((element) => {
+    const itemKey = element.dataset.openMicTypeCount;
+    if (itemKey === 'all' || itemKey === 'comedy' || itemKey === 'variety') {
+      element.textContent = String(counts[itemKey]);
+    } else {
+      element.textContent = '';
+    }
+  });
 }
 
 function getOpenMicCity(mic) {
@@ -3960,12 +4035,14 @@ async function renderOpenMicMapView() {
   updateOpenMicTypeFilter(selectedOpenMicType);
 
   try {
-    const allMics = filterOpenMicsByType(await loadOpenMicData(), selectedOpenMicType);
+    const everyMic = await loadOpenMicData();
+    const allMics = filterOpenMicsByType(everyMic, selectedOpenMicType);
     if (renderToken !== openMicMapRenderToken) return;
 
     openMicSearchMics = allMics;
     openMicDayButtons.forEach((button) => button.classList.remove('opacity-40'));
     if (compactOpenMicSearchText(openMicSearchQuery)) {
+      updateOpenMicTypeCounts(null);
       renderOpenMicSearchResults(allMics, now);
       return;
     }
@@ -4011,6 +4088,12 @@ async function renderOpenMicMapView() {
 
     // Render sidebar with chronologically sorted order
     renderOpenMicTonightPanel(todays, nextMic, lastMic);
+    const { todays: everyTodays } = selectOpenMicsForSeattleDate(
+      everyMic,
+      selectedDate.isToday ? now : selectedDate.date,
+      selectedDate.isToday
+    );
+    updateOpenMicTypeCounts(countOpenMicsByCategory(everyTodays));
     refreshOpenMicActiveHighlight();
 
     if (todays.length === 0 && upcomingPreviews.length === 0 && holidayOffMics.length === 0) {
