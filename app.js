@@ -3990,6 +3990,10 @@ function resetOpenMicSearchChrome() {
   if (summary) summary.hidden = false;
 }
 
+function openMicListHasPrerender(listEl) {
+  return Boolean(listEl && (listEl.querySelector('.seo-card') || listEl.querySelector('.seo-list')));
+}
+
 function appendOpenMicClockSections(list, clock, buildCard) {
   const addSection = (label, mics) => {
     if (!mics.length) return;
@@ -4020,12 +4024,15 @@ function appendOpenMicClockSections(list, clock, buildCard) {
 
 async function renderOpenMicMapView() {
   const renderToken = ++openMicMapRenderToken;
-  openMicMapList.replaceChildren();
+  const hasPrerender = openMicListHasPrerender(openMicMapList);
+  if (!hasPrerender) openMicMapList.replaceChildren();
   openMicMapStatus.hidden = true;
   const now = new Date();
   if (!selectedOpenMicDayName) selectedOpenMicDayName = getSeattleNow(now).dayName;
   const selectedDate = getNextSeattleWeekdayDate(selectedOpenMicDayName, now);
   const selectedDateParts = getSeattleNow(selectedDate.date);
+  // The prerendered cards are today's, so they only stay up while today loads.
+  if (hasPrerender && !selectedDate.isToday) openMicMapList.replaceChildren();
   openMicMapDayLabel.textContent = selectedDateParts.dayName;
   openMicMapDateLabel.textContent = formatSeattleCalendarDate(selectedDate.date);
   openMicLocationStatus.classList.remove('text-left');
@@ -4044,11 +4051,13 @@ async function renderOpenMicMapView() {
     openMicDayButtons.forEach((button) => button.classList.remove('opacity-40'));
     if (compactOpenMicSearchText(openMicSearchQuery)) {
       updateOpenMicTypeCounts(null);
+      if (hasPrerender) openMicMapList.replaceChildren();
       renderOpenMicSearchResults(allMics, now);
       return;
     }
 
     resetOpenMicSearchChrome();
+    if (hasPrerender) openMicMapList.replaceChildren();
     const selectedHoliday = getOpenMicHoliday(selectedDate.date);
     if (selectedHoliday) {
       openMicMapList.append(buildOpenMicHolidayBanner(selectedHoliday, selectedDate.date, now));

@@ -40,7 +40,7 @@ function breadcrumbJsonLd(items) {
       '@type': 'ListItem',
       position: index + 1,
       name: item.name,
-      url: item.url
+      item: item.url
     }))
   };
 }

@@ -77,9 +77,9 @@ const breadcrumb = jsonld.breadcrumbJsonLd([
 assert.equal(breadcrumb['@context'], 'https://schema.org');
 assert.equal(breadcrumb['@type'], 'BreadcrumbList');
 assert.deepEqual(breadcrumb.itemListElement, [
-  { '@type': 'ListItem', position: 1, name: 'Home', url: `${SITE}/` },
-  { '@type': 'ListItem', position: 2, name: 'Seattle', url: `${SITE}/cities/seattle/` },
-  { '@type': 'ListItem', position: 3, name: 'Emerald City Comedy Club', url: PAGE_URL }
+  { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+  { '@type': 'ListItem', position: 2, name: 'Seattle', item: `${SITE}/cities/seattle/` },
+  { '@type': 'ListItem', position: 3, name: 'Emerald City Comedy Club', item: PAGE_URL }
 ]);
 
 const itemList = jsonld.itemListJsonLd('Comedy open mics in Seattle', [
