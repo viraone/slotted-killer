@@ -215,6 +215,7 @@ function showOpenMicMapView() {
   stopLineupRefreshTimer();
   homeSection.hidden = true;
   openMicMapSection.hidden = false;
+  document.documentElement.classList.remove('st-alt-view');
   lineupSection.hidden = true;
   addMicSection.hidden = true;
   reportSection.hidden = true;

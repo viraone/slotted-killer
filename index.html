@@ -5,36 +5,44 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#09090b">
-  <title>StageTime PNW — Open Mic List & Map for the Pacific Northwest</title>
-  <meta name="description"
-    content="The definitive list of comedy, music, and variety open mics across the Pacific Northwest. Browse open mics by day on an interactive map — Seattle, Tacoma, Olympia, Bellingham, Portland, and beyond — with showtimes, signup details, and directions. Plus online sign-up for the Rickshaw Friday Night Open Mic.">
+  <title>Seattle &amp; PNW Open Mic List and Map | StageTime PNW</title>
+  <meta name="description" content="Find comedy, music and variety open mics in Seattle, Tacoma, Olympia, Bellingham and Portland. Browse by day on a map, with showtimes and sign-up details.">
   <link rel="canonical" href="https://stagetimepnw.com/">
+  <link rel="stylesheet" href="/pages.css?v=20261222a">
+  <style>html.st-alt-view #openmicmap-section{display:none}</style>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="StageTime PNW">
-  <meta property="og:title" content="StageTime PNW — Open Mic List & Map for the Pacific Northwest">
+  <meta property="og:title" content="Seattle &amp; PNW Open Mic List and Map | StageTime PNW">
   <meta property="og:description"
     content="Find comedy, music, and variety open mics across the Pacific Northwest. Showtimes, signup details, and an interactive map — updated for every day of the week.">
   <meta property="og:url" content="https://stagetimepnw.com/">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="StageTime PNW — Open Mic List & Map for the Pacific Northwest">
+  <meta property="og:image" content="https://stagetimepnw.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Seattle &amp; PNW Open Mic List and Map | StageTime PNW">
   <meta name="twitter:description"
     content="Find comedy, music, and variety open mics across the Pacific Northwest. Showtimes, signup details, and an interactive map.">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "StageTime PNW",
-    "url": "https://stagetimepnw.com/",
-    "description": "A curated directory and interactive map of comedy, music, and variety open mics across the Pacific Northwest, including Seattle, Tacoma, Olympia, and Bellingham."
-  }
-  </script>
+  <meta name="twitter:image" content="https://stagetimepnw.com/og-image.png">
+  <!-- seo:jsonld:start -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"StageTime PNW","url":"https://stagetimepnw.com/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"StageTime PNW","url":"https://stagetimepnw.com/","logo":"https://stagetimepnw.com/icon-512.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Open mics today","itemListElement":[{"@type":"ListItem","position":1,"url":"https://stagetimepnw.com/mics/emerald-city-comedy-club-210-broadway-e-seattle-wa-98102/","name":"Emerald City Comedy Club Open Mic"},{"@type":"ListItem","position":2,"url":"https://stagetimepnw.com/mics/otter-on-the-rocks-4210-sw-admiral-way-seattle-wa-98116/","name":"Otter on the Rocks Open Mic"},{"@type":"ListItem","position":3,"url":"https://stagetimepnw.com/mics/tacoma-comedy-downtown-933-market-st-tacoma-wa-98402/","name":"Tacoma Comedy downtown Open Mic"},{"@type":"ListItem","position":4,"url":"https://stagetimepnw.com/mics/rising-star-comedy-phoenix-pub-12510-pacific-ave-s-tacoma-wa-98444/","name":"The Phoenix Pub – Rising Star Comedy Open Mic"},{"@type":"ListItem","position":5,"url":"https://stagetimepnw.com/mics/lukas-sit-sip-and-roll-2219-4th-ave-seattle-wa-98121/","name":"Luka’s Sit, Sip & Roll Open Mic"},{"@type":"ListItem","position":6,"url":"https://stagetimepnw.com/mics/mountain-room-bar-3100-airport-way-s-seattle-wa-98134/","name":"Mountain Room Bar Open Mic"},{"@type":"ListItem","position":7,"url":"https://stagetimepnw.com/mics/broadview-tap-house-217-n-125th-st-seattle-wa-98133/","name":"TourComedy Open Mic @ Broadview Tap House"},{"@type":"ListItem","position":8,"url":"https://stagetimepnw.com/mics/super-funny-comedy-8402-s-hosmer-st-annex-building-tacoma-wa-98444/","name":"Super funny comedy Open Mic"},{"@type":"ListItem","position":9,"url":"https://stagetimepnw.com/mics/the-kraken-bar-5828-roosevelt-way-ne-seattle-wa-98105/","name":"The Kraken Bar & Lounge Open Mic"},{"@type":"ListItem","position":10,"url":"https://stagetimepnw.com/mics/the-growler-guys-8500-lake-city-way-ne-seattle-wa-98115/","name":"The Growler Guys Open Mic"}]}</script>
+<!-- seo:jsonld:end -->
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://ldodkbdzljfpbnzrpxpu.supabase.co" crossorigin>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="/analytics.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="/analytics.js" defer></script>
 </head>
 
 <body
-  class="min-h-screen bg-zinc-950 pb-20 text-zinc-100 antialiased selection:bg-red-600 selection:text-white md:pb-0">
+  class="min-h-screen bg-zinc-950 pb-20 text-zinc-100 antialiased selection:bg-red-600 selection:text-white md:pb-0 openmicmap-mode">
+  <script>if(/[?&](verify|signup|addmic|report|halloween|admin)=/.test(location.search)){document.documentElement.classList.add('st-alt-view');document.body.classList.remove('openmicmap-mode');}</script>
   <aside id="siteNav"
     class="fixed inset-x-0 bottom-0 z-50 flex h-16 items-center justify-around border-t border-zinc-800 bg-zinc-950/95 px-3 backdrop-blur md:inset-y-0 md:left-0 md:right-auto md:h-screen md:w-64 md:flex-col md:items-stretch md:justify-start md:border-r md:border-t-0 md:px-4 md:py-6">
     <nav class="flex w-full items-center justify-around md:flex-col md:items-stretch md:gap-2"
@@ -86,9 +94,292 @@
 
   <main class="min-w-0 flex-1 md:ml-64">
     <div class="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
-      <section id="home-section">
+      <section id="openmicmap-section" aria-labelledby="openmicmap-title" class="min-w-0">
+        <header class="mb-5 rounded-2xl border border-zinc-800 bg-zinc-900/40 p-4 sm:p-5">
+          <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <p id="openMicMapEyebrow" class="text-[10px] font-bold uppercase tracking-[0.28em] text-[#00C805]">Open Mics Today</p>
+                <button type="button" data-in-app-view="addmic"
+                  class="in-app-only -my-1 shrink-0 items-center whitespace-nowrap rounded-full border border-[#00C805]/60 px-3 py-1 text-[11px] font-bold text-[#00C805] active:scale-95">+ Add a mic</button>
+              </div>
+              <div class="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <h1 id="openmicmap-title" class="text-2xl font-black tracking-tight text-zinc-50 sm:text-3xl"><span class="sr-only">Open mics in Seattle and the Pacific Northwest, </span><span
+                    id="openMicMapDayLabel">Today</span></h1>
+                <span id="openMicSearchShareSlot" class="open-mic-search-share-slot"></span>
+                <p id="openMicMapDateLabel" class="text-xs font-semibold uppercase tracking-wide text-zinc-500"></p>
+              </div>
+              <p id="openMicListUpdateLine" class="mt-1.5 text-xs font-semibold text-[#00C805]" hidden></p>
+            </div>
+
+            <!-- Location Button placed cleanly -->
+            <div class="text-center">
+              <div class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2 sm:flex sm:justify-center sm:whitespace-nowrap">
+              <a id="buyMeACoffeeLink" href="https://buymeacoffee.com/viradeth" target="_blank" rel="noopener noreferrer"
+                class="w-full sm:w-auto inline-flex justify-center items-center gap-1 sm:gap-1.5 whitespace-nowrap rounded-full border border-[#FFDD00] px-2.5 sm:px-4 py-[7px] text-[11px] sm:text-xs leading-4 font-black text-[#FFDD00] transition-all duration-200 hover:bg-[#FFDD00]/10 active:scale-95 focus:outline-none">
+                <svg class="h-3.5 w-3.5 shrink-0 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
+                  <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
+                  <line x1="6" y1="2" x2="6" y2="4"></line>
+                  <line x1="10" y1="2" x2="10" y2="4"></line>
+                  <line x1="14" y1="2" x2="14" y2="4"></line>
+                </svg>
+                <span class="tracking-tight">Buy Me a Coffee</span>
+              </a>
+              <div class="relative w-full sm:w-auto">
+                <button id="openMicLocationButton" type="button"
+                  class="group w-full sm:w-auto inline-flex justify-center items-center gap-2 rounded-full bg-[#00C805] px-4 py-2 text-xs font-black text-black shadow-[0_0_20px_rgba(0,200,5,0.45)] transition-all duration-200 hover:scale-105 hover:bg-[#00E006] hover:shadow-[0_0_28px_rgba(0,200,5,0.7)] active:scale-95 focus:outline-none cursor-pointer disabled:cursor-not-allowed disabled:opacity-50">
+                  <svg class="h-3.5 w-3.5 text-black stroke-[2.5] transition group-hover:rotate-90" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="22" y1="12" x2="18" y2="12"></line>
+                    <line x1="6" y1="12" x2="2" y2="12"></line>
+                    <line x1="12" y1="6" x2="12" y2="2"></line>
+                    <line x1="12" y1="22" x2="12" y2="18"></line>
+                  </svg>
+                  <span id="openMicLocationButtonText" class="tracking-tight">Show Distance</span>
+                </button>
+                <span id="openMicLocationPointer" aria-hidden="true" class="pointer-events-none absolute left-1/2 top-full z-10 mt-1 h-3 w-3 -translate-x-1/2 rotate-45 border-l border-t border-[#00C805]/60 bg-zinc-900"></span>
+              </div>
+              </div>
+              <p id="openMicLocationStatus" class="mt-2.5 inline-block rounded-lg border border-[#00C805]/60 bg-zinc-900 px-3 py-1.5 text-sm font-semibold text-zinc-100 leading-snug text-balance" role="status" aria-live="polite">
+                Tap Show Distance to see how far each mic is.</p>
+            </div>
+          </div>
+
+          <!-- Day Buttons in a 7-column grid that fits all phone screens perfectly -->
+          <div class="mt-4">
+            <div id="openMicDaySelector" class="grid grid-cols-7 gap-1 sm:gap-2" role="group" aria-label="Choose a day">
+              <button type="button" data-open-mic-day="Sunday"
+                class="open-mic-day-button rounded-lg border border-zinc-700 px-1.5 py-2 text-xs font-bold text-zinc-400 text-center transition hover:border-[#00C805]/50 hover:text-zinc-200"
+                aria-pressed="false">Sun</button>
+              <button type="button" data-open-mic-day="Monday"
+                class="open-mic-day-button rounded-lg border border-zinc-700 px-1.5 py-2 text-xs font-bold text-zinc-400 text-center transition hover:border-[#00C805]/50 hover:text-zinc-200"
+                aria-pressed="false">Mon</button>
+              <button type="button" data-open-mic-day="Tuesday"
+                class="open-mic-day-button rounded-lg border border-zinc-700 px-1.5 py-2 text-xs font-bold text-zinc-400 text-center transition hover:border-[#00C805]/50 hover:text-zinc-200"
+                aria-pressed="false">Tue</button>
+              <button type="button" data-open-mic-day="Wednesday"
+                class="open-mic-day-button rounded-lg border border-zinc-700 px-1.5 py-2 text-xs font-bold text-zinc-400 text-center transition hover:border-[#00C805]/50 hover:text-zinc-200"
+                aria-pressed="false">Wed</button>
+              <button type="button" data-open-mic-day="Thursday"
+                class="open-mic-day-button rounded-lg border border-zinc-700 px-1.5 py-2 text-xs font-bold text-zinc-400 text-center transition hover:border-[#00C805]/50 hover:text-zinc-200"
+                aria-pressed="false">Thu</button>
+              <button type="button" data-open-mic-day="Friday"
+                class="open-mic-day-button rounded-lg border border-zinc-700 px-1.5 py-2 text-xs font-bold text-zinc-400 text-center transition hover:border-[#00C805]/50 hover:text-zinc-200"
+                aria-pressed="false">Fri</button>
+              <button type="button" data-open-mic-day="Saturday"
+                class="open-mic-day-button rounded-lg border border-zinc-700 px-1.5 py-2 text-xs font-bold text-zinc-400 text-center transition hover:border-[#00C805]/50 hover:text-zinc-200"
+                aria-pressed="false">Sat</button>
+            </div>
+          </div>
+
+          <!-- City search -->
+          <div class="mt-3 grid gap-3 md:grid-cols-[minmax(0,1fr)_17rem] md:items-start">
+            <div>
+              <p class="mb-1.5 text-[13px] font-bold uppercase tracking-[0.16em] text-sky-400">Search by city or venue</p>
+              <label for="openMicSearchInput" class="sr-only">Search by city or venue</label>
+              <div class="relative">
+                <span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 flex w-11 items-center justify-center text-[#00C805]"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></span>
+                <input id="openMicSearchInput" type="text" role="searchbox" inputmode="search" enterkeyhint="search"
+                  autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="60"
+                  placeholder="e.g. Seattle, Tacoma, or a venue name"
+                  class="w-full rounded-lg border-2 border-[#00C805]/70 bg-zinc-900 py-3 pl-11 pr-10 text-base font-medium text-zinc-100 placeholder:text-zinc-200 shadow-[0_0_14px_rgba(0,200,5,0.18)] focus:border-[#00C805] focus:outline-none">
+                <button id="openMicSearchClear" type="button" hidden aria-label="Clear search"
+                  class="absolute inset-y-0 right-0 w-10 text-xl leading-none text-zinc-400 hover:text-zinc-100">×</button>
+                <ul id="openMicSearchSuggestions" hidden role="listbox" aria-label="City suggestions"
+                  class="absolute left-0 right-0 top-full z-20 mt-1 overflow-hidden rounded-lg border border-zinc-700 bg-zinc-950 shadow-xl"></ul>
+              </div>
+            </div>
+            <div id="openMicTypeFilter" class="relative">
+              <p id="openMicTypeHeading" class="mb-1.5 text-[13px] font-bold uppercase tracking-[0.16em] text-sky-400">Comedy or mix music mic?</p>
+              <button id="openMicTypeToggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="openMicTypeMenu" aria-describedby="openMicTypeHeading"
+                class="flex min-h-11 w-full items-center gap-2 rounded-lg border-2 border-[#00C805]/70 bg-zinc-900 px-3 py-3 text-left text-base font-medium text-zinc-100 shadow-[0_0_14px_rgba(0,200,5,0.18)] focus:border-[#00C805] focus:outline-none">
+                <svg aria-hidden="true" class="h-5 w-5 shrink-0 text-[#00C805]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></svg>
+                <span id="openMicTypeLabel" class="font-bold">All mics</span>
+                <span id="openMicTypeCount" class="text-zinc-400"></span>
+                <svg aria-hidden="true" class="ml-auto h-4 w-4 shrink-0 text-[#00C805]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div id="openMicTypeMenu" hidden class="absolute left-0 right-0 top-full z-20 mt-1 space-y-1 rounded-lg border border-zinc-700 bg-zinc-950 p-1 shadow-xl">
+                <button type="button" data-open-mic-type="all" aria-pressed="true"
+                  class="open-mic-type-button flex min-h-11 w-full items-center justify-between rounded-md border px-3 text-left text-sm hover:text-zinc-100"><span>All mics</span><span data-open-mic-type-count="all"></span></button>
+                <button type="button" data-open-mic-type="comedy" aria-pressed="false"
+                  class="open-mic-type-button flex min-h-11 w-full items-center justify-between rounded-md border px-3 text-left text-sm hover:text-zinc-100"><span>Comedy only</span><span data-open-mic-type-count="comedy"></span></button>
+                <button type="button" data-open-mic-type="variety" aria-pressed="false"
+                  class="open-mic-type-button flex min-h-11 w-full items-center justify-between rounded-md border px-3 text-left text-sm hover:text-zinc-100"><span>Mix music</span><span data-open-mic-type-count="variety"></span></button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+
+
+
+
+        <div class="grid min-w-0 gap-5 xl:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)]">
+          <div class="min-w-0">
+            <p id="openMicMapStatus" role="status" aria-live="polite"
+              class="mb-4 hidden rounded-lg border border-zinc-800 bg-zinc-900/60 px-4 py-3 text-sm text-zinc-300"></p>
+            <div id="openMicMapList" class="space-y-3">
+<!-- seo:list:start -->
+<div class="seo-list">
+<article class="seo-card">
+<h2 class="seo-card__name"><a href="/mics/emerald-city-comedy-club-210-broadway-e-seattle-wa-98102/">Emerald City Comedy Club Open Mic</a></h2>
+<p class="seo-card__where">Seattle · 210 Broadway E</p>
+<p class="seo-card__when">Sign-up 6:00 PM · Starts 7:00 PM</p>
+<ul class="seo-card__tags">
+<li>Comedy</li>
+<li>Free</li>
+<li>21+</li>
+</ul>
+<p class="seo-card__host">Host: Taylor Chew</p>
+<p class="seo-card__links"><a href="https://www.emeraldcitycomedy.com/pages/open-mic-night" rel="noopener">Sign-up link</a></p>
+</article>
+<article class="seo-card">
+<h2 class="seo-card__name"><a href="/mics/otter-on-the-rocks-4210-sw-admiral-way-seattle-wa-98116/">Otter on the Rocks Open Mic</a></h2>
+<p class="seo-card__where">Seattle · 4210 SW Admiral Way</p>
+<p class="seo-card__when">Sign-up 6:30 PM · Starts 7:00 PM</p>
+<ul class="seo-card__tags">
+<li>Variety / Mix Mic / All Voices Welcome</li>
+<li>Free</li>
+<li>21+</li>
+</ul>
+</article>
+<article class="seo-card">
+<h2 class="seo-card__name"><a href="/mics/tacoma-comedy-downtown-933-market-st-tacoma-wa-98402/">Tacoma Comedy downtown Open Mic</a></h2>
+<p class="seo-card__where">Tacoma · 933 Market St</p>
+<p class="seo-card__when">Sign-up 6:30 PM · Starts 7:00 PM</p>
+<ul class="seo-card__tags">
+<li>Comedy</li>
+<li>Free</li>
+<li>21+</li>
+</ul>
+<p class="seo-card__host">Host: Thor Aksdal</p>
+<p class="seo-card__links"><a href="https://www.barkentertainment.com/open-mic" rel="noopener">Sign-up link</a></p>
+</article>
+<article class="seo-card">
+<h2 class="seo-card__name"><a href="/mics/rising-star-comedy-phoenix-pub-12510-pacific-ave-s-tacoma-wa-98444/">The Phoenix Pub – Rising Star Comedy Open Mic</a></h2>
+<p class="seo-card__where">Tacoma · 12510 Pacific Ave S</p>
+<p class="seo-card__when">Starts 7:00 PM</p>
+<ul class="seo-card__tags">
+<li>Comedy</li>
+<li>Free</li>
+</ul>
+<p class="seo-card__host">Host: Erica Tausch</p>
+</article>
+<article class="seo-card">
+<h2 class="seo-card__name"><a href="/mics/lukas-sit-sip-and-roll-2219-4th-ave-seattle-wa-98121/">Luka’s Sit, Sip &amp; Roll Open Mic</a></h2>
+<p class="seo-card__where">Seattle · 2219 4th Ave</p>
+<p class="seo-card__when">Sign-up 6:30 PM · Starts 7:30 PM</p>
+<ul class="seo-card__tags">
+<li>Mix Mic / Comedy is allowed</li>
+<li>Free</li>
+<li>21+</li>
+</ul>
+</article>
+<article class="seo-card">
+<h2 class="seo-card__name"><a href="/mics/mountain-room-bar-3100-airport-way-s-seattle-wa-98134/">Mountain Room Bar Open Mic</a></h2>
+<p class="seo-card__where">Seattle · 3100 Airport Way S</p>
+<p class="seo-card__when">Sign-up 6:30 PM · Starts 7:30 PM</p>
+<ul class="seo-card__tags">
+<li>Mix Mic / Comedy</li>
+<li>Free</li>
+<li>21+</li>
+</ul>
+</article>
+<article class="seo-card">
+<h2 class="seo-card__name"><a href="/mics/broadview-tap-house-217-n-125th-st-seattle-wa-98133/">TourComedy Open Mic @ Broadview Tap House</a></h2>
+<p class="seo-card__where">Seattle · 217 N 125th St</p>
+<p class="seo-card__when">Sign-up 7:30 PM · Starts 7:30 PM · Ends 9:55 PM</p>
+<ul class="seo-card__tags">
+<li>Comedy</li>
+<li>Free</li>
+<li>All ages</li>
+</ul>
+<p class="seo-card__host">Host: Callan Hercules (1st), rotating</p>
+</article>
+<article class="seo-card">
+<h2 class="seo-card__name"><a href="/mics/super-funny-comedy-8402-s-hosmer-st-annex-building-tacoma-wa-98444/">Super funny comedy Open Mic</a></h2>
+<p class="seo-card__where">Tacoma · 8402 S Hosmer St Annex Building</p>
+<p class="seo-card__when">Sign-up 7:00 PM · Starts 8:00 PM</p>
+<ul class="seo-card__tags">
+<li>Comedy</li>
+<li>Free</li>
+<li>21+</li>
+</ul>
+<p class="seo-card__links"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeNa7G1uzXw99bULBmTwYv7j2e9wEJJEgPA7vKLgMZalv7_5A/closedform" rel="noopener">Sign-up link</a></p>
+</article>
+<article class="seo-card">
+<h2 class="seo-card__name"><a href="/mics/the-kraken-bar-5828-roosevelt-way-ne-seattle-wa-98105/">The Kraken Bar &amp; Lounge Open Mic</a></h2>
+<p class="seo-card__where">Seattle · 5828 Roosevelt Way NE</p>
+<p class="seo-card__when">Sign-up 6:30 PM · Starts 8:00 PM</p>
+<ul class="seo-card__tags">
+<li>Music Mic / Comedy</li>
+<li>Free</li>
+<li>21+</li>
+</ul>
+</article>
+<article class="seo-card">
+<h2 class="seo-card__name"><a href="/mics/the-growler-guys-8500-lake-city-way-ne-seattle-wa-98115/">The Growler Guys Open Mic</a></h2>
+<p class="seo-card__where">Seattle · 8500 Lake City Way NE</p>
+<p class="seo-card__when">Sign-up 9:00 PM · Starts 9:30 PM</p>
+<ul class="seo-card__tags">
+<li>Comedy</li>
+<li>Free</li>
+<li>21+</li>
+</ul>
+</article>
+</div>
+<!-- seo:list:end -->
+            </div>
+          </div>
+
+          <aside id="openMicTonightPanel"
+            class="min-w-0 rounded-2xl border border-zinc-800 bg-zinc-900/40 p-4 xl:sticky xl:top-5 xl:self-start"
+            aria-labelledby="openMicTonightTitle">
+            <div class="flex items-center justify-between gap-3 border-b border-zinc-800 pb-3">
+              <div>
+                <p id="openMicTonightEyebrow" class="text-[10px] font-bold uppercase tracking-[0.22em] text-red-500">Selected day</p>
+                <h2 id="openMicTonightTitle" class="mt-0.5 text-base font-black text-zinc-100">Tonight's Mics</h2>
+              </div>
+              <span id="openMicTonightCount"
+                class="rounded-full border border-zinc-700 bg-zinc-950 px-3 py-1.5 text-sm font-bold text-zinc-300">0
+                open mics</span>
+            </div>
+
+            <dl class="grid grid-cols-2 gap-2 border-b border-zinc-800 py-3">
+              <div class="rounded-lg bg-zinc-950/80 p-2.5">
+                <dt class="text-[10px] font-bold uppercase tracking-wide text-zinc-600">Next</dt>
+                <dd id="openMicTonightNext" class="mt-1 text-sm font-bold text-zinc-200">—</dd>
+              </div>
+              <div class="rounded-lg bg-zinc-950/80 p-2.5">
+                <dt class="text-[10px] font-bold uppercase tracking-wide text-zinc-600">Last</dt>
+                <dd id="openMicTonightLast" class="mt-1 text-sm font-bold text-zinc-200">—</dd>
+              </div>
+            </dl>
+
+            <div id="openMicTonightList" class="mt-2 space-y-1"></div>
+          </aside>
+        </div>
+        <div class="mt-8">
+<!-- seo:browse:start -->
+<nav class="seo-browse" aria-label="Browse open mics">
+<p class="seo-browse__title">Browse open mics</p>
+<p class="seo-browse__row">By day: <a href="/open-mics/monday/">Monday</a> · <a href="/open-mics/tuesday/">Tuesday</a> · <a href="/open-mics/wednesday/">Wednesday</a> · <a href="/open-mics/thursday/">Thursday</a> · <a href="/open-mics/friday/">Friday</a> · <a href="/open-mics/saturday/">Saturday</a> · <a href="/open-mics/sunday/">Sunday</a></p>
+<p class="seo-browse__row">By city: <a href="/open-mics/seattle/">Seattle (36)</a> · <a href="/open-mics/tacoma/">Tacoma (8)</a> · <a href="/open-mics/renton/">Renton (3)</a> · <a href="/open-mics/monroe/">Monroe (2)</a> · <a href="/open-mics/olympia/">Olympia (2)</a> · <a href="/open-mics/shoreline/">Shoreline (2)</a> · <a href="/open-mics/bellingham/">Bellingham (1)</a> · <a href="/open-mics/bremerton/">Bremerton (1)</a> · <a href="/open-mics/burien/">Burien (1)</a> · <a href="/open-mics/carnation/">Carnation (1)</a> · <a href="/open-mics/chehalis/">Chehalis (1)</a> · <a href="/open-mics/edgewood/">Edgewood (1)</a> · <a href="/open-mics/edmonds/">Edmonds (1)</a> · <a href="/open-mics/everett/">Everett (1)</a> · <a href="/open-mics/lynnwood/">Lynnwood (1)</a> · <a href="/open-mics/mount-vernon/">Mount Vernon (1)</a> · <a href="/open-mics/port-angeles/">Port Angeles (1)</a> · <a href="/open-mics/puyallup/">Puyallup (1)</a> · <a href="/open-mics/redmond/">Redmond (1)</a> · <a href="/open-mics/snohomish/">Snohomish (1)</a> · <a href="/open-mics/snoqualmie/">Snoqualmie (1)</a> · <a href="/open-mics/sumner/">Sumner (1)</a> · <a href="/open-mics/vancouver/">Vancouver (1)</a> · <a href="/open-mics/woodinville/">Woodinville (1)</a></p>
+</nav>
+<!-- seo:browse:end -->
+        </div>
+        <!-- OpenStreetMap's licence asks for this credit; it stays at the very bottom of the page -->
+        <p class="mt-6 text-center text-[10px] text-zinc-600">Distance coordinates © <a class="underline hover:text-zinc-400"
+            href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap
+            contributors</a></p>
+      </section><!-- openmicmap-section -->
+
+      <section id="home-section" hidden>
         <header class="mb-8 border-b border-zinc-800 pb-8 text-center sm:mb-10">
-          <img src="RICKSHAW_LOGO.jpeg" alt="Rickshaw Open Mic Logo"
+          <img src="RICKSHAW_LOGO.jpeg" alt="Rickshaw Open Mic Logo" width="460" height="419" loading="lazy" decoding="async"
             class="mx-auto mb-3 h-32 w-auto object-contain md:h-44">
           <p class="text-xs font-bold uppercase tracking-[0.3em] text-red-500">Fridays · 7–9 PM</p>
           <p id="signupIntro" class="mx-auto mt-4 max-w-xl text-sm font-bold leading-6 text-zinc-200 sm:text-base">
@@ -232,7 +523,7 @@
           <div
             class="mx-auto mb-4 inline-block h-8 w-8 animate-spin rounded-full border-4 border-red-500 border-t-transparent">
           </div>
-          <h1 id="verificationTitle" class="text-xl font-bold text-zinc-100">Verifying your email...</h1>
+          <h2 id="verificationTitle" class="text-xl font-bold text-zinc-100">Verifying your email...</h2>
           <p class="mt-2 text-xs text-zinc-400">Please wait while we confirm your submission.</p>
         </div>
 
@@ -246,7 +537,7 @@
               </svg>
             </div>
             <p id="verificationSuccessEyebrow" class="verify-rise verify-eyebrow" style="--d:.55s">Stagetime PNW</p>
-            <h1 id="verificationSuccessTitle" class="verify-rise text-3xl font-black tracking-tight text-white sm:text-4xl" style="--d:.65s">Email Verified!</h1>
+            <h2 id="verificationSuccessTitle" class="verify-rise text-3xl font-black tracking-tight text-white sm:text-4xl" style="--d:.65s">Email Verified!</h2>
             <p id="verificationSuccessLead" class="verify-rise mt-4 text-base font-semibold leading-7 text-zinc-100" style="--d:.8s">Your request has been successfully received.</p>
             <p id="verificationSuccessDetail" class="verify-rise mt-2 text-sm leading-6 text-zinc-400" style="--d:.9s">We'll notify you if you're selected for this Friday's lineup.
             </p>
@@ -264,174 +555,11 @@
           <div
             class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-red-950 text-2xl text-red-400">
             ✕</div>
-          <h1 class="text-xl font-bold text-red-300">Verification Failed</h1>
+          <h2 class="text-xl font-bold text-red-300">Verification Failed</h2>
           <p id="verificationErrorMessage" class="mt-3 text-sm leading-6 text-zinc-300">We couldn't verify this email.
             The link may have expired or already been used.</p>
         </div>
       </section><!-- verification-section -->
-
-      <section id="openmicmap-section" hidden aria-labelledby="openmicmap-title" class="min-w-0">
-        <header class="mb-5 rounded-2xl border border-zinc-800 bg-zinc-900/40 p-4 sm:p-5">
-          <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3">
-            <div>
-              <div class="flex items-center justify-between gap-3">
-                <p id="openMicMapEyebrow" class="text-[10px] font-bold uppercase tracking-[0.28em] text-[#00C805]">Open Mics Today</p>
-                <button type="button" data-in-app-view="addmic"
-                  class="in-app-only -my-1 shrink-0 items-center whitespace-nowrap rounded-full border border-[#00C805]/60 px-3 py-1 text-[11px] font-bold text-[#00C805] active:scale-95">+ Add a mic</button>
-              </div>
-              <div class="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <h1 id="openmicmap-title" class="text-2xl font-black tracking-tight text-zinc-50 sm:text-3xl"><span
-                    id="openMicMapDayLabel">Today</span></h1>
-                <span id="openMicSearchShareSlot" class="open-mic-search-share-slot"></span>
-                <p id="openMicMapDateLabel" class="text-xs font-semibold uppercase tracking-wide text-zinc-500"></p>
-              </div>
-              <p id="openMicListUpdateLine" class="mt-1.5 text-xs font-semibold text-[#00C805]" hidden></p>
-            </div>
-
-            <!-- Location Button placed cleanly -->
-            <div class="text-center">
-              <div class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2 sm:flex sm:justify-center sm:whitespace-nowrap">
-              <a id="buyMeACoffeeLink" href="https://buymeacoffee.com/viradeth" target="_blank" rel="noopener noreferrer"
-                class="w-full sm:w-auto inline-flex justify-center items-center gap-1 sm:gap-1.5 whitespace-nowrap rounded-full border border-[#FFDD00] px-2.5 sm:px-4 py-[7px] text-[11px] sm:text-xs leading-4 font-black text-[#FFDD00] transition-all duration-200 hover:bg-[#FFDD00]/10 active:scale-95 focus:outline-none">
-                <svg class="h-3.5 w-3.5 shrink-0 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
-                  <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
-                  <line x1="6" y1="2" x2="6" y2="4"></line>
-                  <line x1="10" y1="2" x2="10" y2="4"></line>
-                  <line x1="14" y1="2" x2="14" y2="4"></line>
-                </svg>
-                <span class="tracking-tight">Buy Me a Coffee</span>
-              </a>
-              <div class="relative w-full sm:w-auto">
-                <button id="openMicLocationButton" type="button"
-                  class="group w-full sm:w-auto inline-flex justify-center items-center gap-2 rounded-full bg-[#00C805] px-4 py-2 text-xs font-black text-black shadow-[0_0_20px_rgba(0,200,5,0.45)] transition-all duration-200 hover:scale-105 hover:bg-[#00E006] hover:shadow-[0_0_28px_rgba(0,200,5,0.7)] active:scale-95 focus:outline-none cursor-pointer disabled:cursor-not-allowed disabled:opacity-50">
-                  <svg class="h-3.5 w-3.5 text-black stroke-[2.5] transition group-hover:rotate-90" viewBox="0 0 24 24"
-                    fill="none" stroke="currentColor">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <line x1="22" y1="12" x2="18" y2="12"></line>
-                    <line x1="6" y1="12" x2="2" y2="12"></line>
-                    <line x1="12" y1="6" x2="12" y2="2"></line>
-                    <line x1="12" y1="22" x2="12" y2="18"></line>
-                  </svg>
-                  <span id="openMicLocationButtonText" class="tracking-tight">Show Distance</span>
-                </button>
-                <span id="openMicLocationPointer" aria-hidden="true" class="pointer-events-none absolute left-1/2 top-full z-10 mt-1 h-3 w-3 -translate-x-1/2 rotate-45 border-l border-t border-[#00C805]/60 bg-zinc-900"></span>
-              </div>
-              </div>
-              <p id="openMicLocationStatus" class="mt-2.5 inline-block rounded-lg border border-[#00C805]/60 bg-zinc-900 px-3 py-1.5 text-sm font-semibold text-zinc-100 leading-snug text-balance" role="status" aria-live="polite">
-                Tap Show Distance to see how far each mic is.</p>
-            </div>
-          </div>
-
-          <!-- Day Buttons in a 7-column grid that fits all phone screens perfectly -->
-          <div class="mt-4">
-            <div id="openMicDaySelector" class="grid grid-cols-7 gap-1 sm:gap-2" role="group" aria-label="Choose a day">
-              <button type="button" data-open-mic-day="Sunday"
-                class="open-mic-day-button rounded-lg border border-zinc-700 px-1.5 py-2 text-xs font-bold text-zinc-400 text-center transition hover:border-[#00C805]/50 hover:text-zinc-200"
-                aria-pressed="false">Sun</button>
-              <button type="button" data-open-mic-day="Monday"
-                class="open-mic-day-button rounded-lg border border-zinc-700 px-1.5 py-2 text-xs font-bold text-zinc-400 text-center transition hover:border-[#00C805]/50 hover:text-zinc-200"
-                aria-pressed="false">Mon</button>
-              <button type="button" data-open-mic-day="Tuesday"
-                class="open-mic-day-button rounded-lg border border-zinc-700 px-1.5 py-2 text-xs font-bold text-zinc-400 text-center transition hover:border-[#00C805]/50 hover:text-zinc-200"
-                aria-pressed="false">Tue</button>
-              <button type="button" data-open-mic-day="Wednesday"
-                class="open-mic-day-button rounded-lg border border-zinc-700 px-1.5 py-2 text-xs font-bold text-zinc-400 text-center transition hover:border-[#00C805]/50 hover:text-zinc-200"
-                aria-pressed="false">Wed</button>
-              <button type="button" data-open-mic-day="Thursday"
-                class="open-mic-day-button rounded-lg border border-zinc-700 px-1.5 py-2 text-xs font-bold text-zinc-400 text-center transition hover:border-[#00C805]/50 hover:text-zinc-200"
-                aria-pressed="false">Thu</button>
-              <button type="button" data-open-mic-day="Friday"
-                class="open-mic-day-button rounded-lg border border-zinc-700 px-1.5 py-2 text-xs font-bold text-zinc-400 text-center transition hover:border-[#00C805]/50 hover:text-zinc-200"
-                aria-pressed="false">Fri</button>
-              <button type="button" data-open-mic-day="Saturday"
-                class="open-mic-day-button rounded-lg border border-zinc-700 px-1.5 py-2 text-xs font-bold text-zinc-400 text-center transition hover:border-[#00C805]/50 hover:text-zinc-200"
-                aria-pressed="false">Sat</button>
-            </div>
-          </div>
-
-          <!-- City search -->
-          <div class="mt-3 grid gap-3 md:grid-cols-[minmax(0,1fr)_17rem] md:items-start">
-            <div>
-              <p class="mb-1.5 text-[13px] font-bold uppercase tracking-[0.16em] text-sky-400">Search by city or venue</p>
-              <label for="openMicSearchInput" class="sr-only">Search by city or venue</label>
-              <div class="relative">
-                <span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 flex w-11 items-center justify-center text-[#00C805]"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></span>
-                <input id="openMicSearchInput" type="text" role="searchbox" inputmode="search" enterkeyhint="search"
-                  autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="60"
-                  placeholder="e.g. Seattle, Tacoma, or a venue name"
-                  class="w-full rounded-lg border-2 border-[#00C805]/70 bg-zinc-900 py-3 pl-11 pr-10 text-base font-medium text-zinc-100 placeholder:text-zinc-200 shadow-[0_0_14px_rgba(0,200,5,0.18)] focus:border-[#00C805] focus:outline-none">
-                <button id="openMicSearchClear" type="button" hidden aria-label="Clear search"
-                  class="absolute inset-y-0 right-0 w-10 text-xl leading-none text-zinc-400 hover:text-zinc-100">×</button>
-                <ul id="openMicSearchSuggestions" hidden role="listbox" aria-label="City suggestions"
-                  class="absolute left-0 right-0 top-full z-20 mt-1 overflow-hidden rounded-lg border border-zinc-700 bg-zinc-950 shadow-xl"></ul>
-              </div>
-            </div>
-            <div id="openMicTypeFilter" class="relative">
-              <p id="openMicTypeHeading" class="mb-1.5 text-[13px] font-bold uppercase tracking-[0.16em] text-sky-400">Comedy or mix music mic?</p>
-              <button id="openMicTypeToggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="openMicTypeMenu" aria-describedby="openMicTypeHeading"
-                class="flex min-h-11 w-full items-center gap-2 rounded-lg border-2 border-[#00C805]/70 bg-zinc-900 px-3 py-3 text-left text-base font-medium text-zinc-100 shadow-[0_0_14px_rgba(0,200,5,0.18)] focus:border-[#00C805] focus:outline-none">
-                <svg aria-hidden="true" class="h-5 w-5 shrink-0 text-[#00C805]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></svg>
-                <span id="openMicTypeLabel" class="font-bold">All mics</span>
-                <span id="openMicTypeCount" class="text-zinc-400"></span>
-                <svg aria-hidden="true" class="ml-auto h-4 w-4 shrink-0 text-[#00C805]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-              </button>
-              <div id="openMicTypeMenu" hidden class="absolute left-0 right-0 top-full z-20 mt-1 space-y-1 rounded-lg border border-zinc-700 bg-zinc-950 p-1 shadow-xl">
-                <button type="button" data-open-mic-type="all" aria-pressed="true"
-                  class="open-mic-type-button flex min-h-11 w-full items-center justify-between rounded-md border px-3 text-left text-sm hover:text-zinc-100"><span>All mics</span><span data-open-mic-type-count="all"></span></button>
-                <button type="button" data-open-mic-type="comedy" aria-pressed="false"
-                  class="open-mic-type-button flex min-h-11 w-full items-center justify-between rounded-md border px-3 text-left text-sm hover:text-zinc-100"><span>Comedy only</span><span data-open-mic-type-count="comedy"></span></button>
-                <button type="button" data-open-mic-type="variety" aria-pressed="false"
-                  class="open-mic-type-button flex min-h-11 w-full items-center justify-between rounded-md border px-3 text-left text-sm hover:text-zinc-100"><span>Mix music</span><span data-open-mic-type-count="variety"></span></button>
-              </div>
-            </div>
-          </div>
-        </header>
-
-
-
-
-
-        <div class="grid min-w-0 gap-5 xl:grid-cols-[minmax(0,2fr)_minmax(280px,1fr)]">
-          <div class="min-w-0">
-            <p id="openMicMapStatus" role="status" aria-live="polite"
-              class="mb-4 hidden rounded-lg border border-zinc-800 bg-zinc-900/60 px-4 py-3 text-sm text-zinc-300"></p>
-            <div id="openMicMapList" class="space-y-3"></div>
-          </div>
-
-          <aside id="openMicTonightPanel"
-            class="min-w-0 rounded-2xl border border-zinc-800 bg-zinc-900/40 p-4 xl:sticky xl:top-5 xl:self-start"
-            aria-labelledby="openMicTonightTitle">
-            <div class="flex items-center justify-between gap-3 border-b border-zinc-800 pb-3">
-              <div>
-                <p id="openMicTonightEyebrow" class="text-[10px] font-bold uppercase tracking-[0.22em] text-red-500">Selected day</p>
-                <h2 id="openMicTonightTitle" class="mt-0.5 text-base font-black text-zinc-100">Tonight's Mics</h2>
-              </div>
-              <span id="openMicTonightCount"
-                class="rounded-full border border-zinc-700 bg-zinc-950 px-3 py-1.5 text-sm font-bold text-zinc-300">0
-                open mics</span>
-            </div>
-
-            <dl class="grid grid-cols-2 gap-2 border-b border-zinc-800 py-3">
-              <div class="rounded-lg bg-zinc-950/80 p-2.5">
-                <dt class="text-[10px] font-bold uppercase tracking-wide text-zinc-600">Next</dt>
-                <dd id="openMicTonightNext" class="mt-1 text-sm font-bold text-zinc-200">—</dd>
-              </div>
-              <div class="rounded-lg bg-zinc-950/80 p-2.5">
-                <dt class="text-[10px] font-bold uppercase tracking-wide text-zinc-600">Last</dt>
-                <dd id="openMicTonightLast" class="mt-1 text-sm font-bold text-zinc-200">—</dd>
-              </div>
-            </dl>
-
-            <div id="openMicTonightList" class="mt-2 space-y-1"></div>
-          </aside>
-        </div>
-        <!-- OpenStreetMap's licence asks for this credit; it stays at the very bottom of the page -->
-        <p class="mt-6 text-center text-[10px] text-zinc-600">Distance coordinates © <a class="underline hover:text-zinc-400"
-            href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap
-            contributors</a></p>
-      </section><!-- openmicmap-section -->
 
       <section id="addmic-section" hidden aria-labelledby="addmic-title" class="min-w-0">
         <button type="button" data-in-app-view="openmicmap"
@@ -439,8 +567,8 @@
         <header class="addmic-hero mb-6 rounded-2xl border border-zinc-800 p-5 sm:p-7">
           <div class="relative">
             <p class="text-[10px] font-bold uppercase tracking-[0.28em] text-[#00C805]">Submit Your Open Mic</p>
-            <h1 id="addmic-title" class="mt-1 text-2xl font-black tracking-tight text-zinc-50 sm:text-3xl">Put your
-              open mic on the map.</h1>
+            <h2 id="addmic-title" class="mt-1 text-2xl font-black tracking-tight text-zinc-50 sm:text-3xl">Put your
+              open mic on the map.</h2>
             <p class="mt-2 max-w-2xl text-sm leading-6 text-zinc-400 sm:text-base">Host, book, or run a mic anywhere in
               the Pacific Northwest? Tell us about it below and we'll add it to the StageTime PNW list. Every submission
               is reviewed by a human before it goes live.</p>
@@ -913,8 +1041,8 @@
         <header class="addmic-hero mb-6 rounded-2xl border border-zinc-800 p-5 sm:p-7">
           <div class="relative">
             <p class="text-[10px] font-bold uppercase tracking-[0.28em] text-[#00C805]">Report a Change</p>
-            <h1 id="report-title" class="mt-1 text-2xl font-black tracking-tight text-zinc-50 sm:text-3xl">Something
-              changed at an open mic?</h1>
+            <h2 id="report-title" class="mt-1 text-2xl font-black tracking-tight text-zinc-50 sm:text-3xl">Something
+              changed at an open mic?</h2>
             <p class="mt-2 max-w-2xl text-sm leading-6 text-zinc-400 sm:text-base">Tell us what's different and we'll
               check it. A human reads every report before the listing changes.</p>
           </div>
@@ -1013,8 +1141,8 @@
         <header class="mb-8 border-b border-zinc-800 pb-8 text-center sm:mb-10">
           <p class="text-xs font-bold uppercase tracking-[0.3em] text-orange-500">Rickshaw Lounge</p>
           <p class="mb-3 mt-1 text-xs font-bold uppercase tracking-[0.3em] text-orange-500">7PM - 9PM</p>
-          <h1 id="halloween-title" class="mx-auto mb-2 text-3xl font-black tracking-tight text-zinc-50 sm:text-4xl">
-            Halloween Costume Contest</h1>
+          <h2 id="halloween-title" class="mx-auto mb-2 text-3xl font-black tracking-tight text-zinc-50 sm:text-4xl">
+            Halloween Costume Contest</h2>
           <p class="text-xs font-bold uppercase tracking-[0.25em] text-zinc-500">Friday, October 30, 2026</p>
           <p class="mx-auto mt-4 max-w-xl text-sm font-bold leading-6 text-zinc-200 sm:text-base">
             10 comics. 5-minute sets, performed in character. The audience votes for the winner.
@@ -1162,9 +1290,9 @@
           <div class="lineup-poster__inner">
             <div class="lineup-poster__billing" aria-hidden="true">LIVE AT THE RICKSHAW LOUNGE</div>
             <header class="lineup-poster__title-area">
-              <img src="new_rickshaw_lolo.png" alt="Rickshaw" class="lineup-poster__logo">
+              <img src="new_rickshaw_lolo.png" alt="Rickshaw" loading="lazy" decoding="async" class="lineup-poster__logo">
               <div>
-                <h1 id="lineup-title">TONIGHT'S <span>LINEUP</span></h1>
+                <h2 id="lineup-title">TONIGHT'S <span>LINEUP</span></h2>
               </div>
             </header>
 
@@ -1187,7 +1315,7 @@
         <header class="addmic-hero mb-6 rounded-2xl border border-zinc-900 p-4 sm:p-5">
           <div class="relative">
             <p class="text-[10px] font-bold uppercase tracking-[0.28em] text-zinc-600">Account</p>
-            <h1 id="admin-title" class="mt-1 text-base font-semibold tracking-tight text-zinc-400">Sign in</h1>
+            <h2 id="admin-title" class="mt-1 text-base font-semibold tracking-tight text-zinc-400">Sign in</h2>
             <p class="mt-2 max-w-2xl text-xs leading-5 text-zinc-600">Enter your email to receive a one-time sign-in link.</p>
           </div>
         </header>
@@ -1359,9 +1487,9 @@
     }
   </style>
 
-  <link rel="stylesheet" href="style.css?v=20261208a">
+  <link rel="stylesheet" href="style.css?v=20261222a">
 
-  <script src="app.js?v=20261222c"></script>
+  <script src="app.js?v=20261222d" defer></script>
 </body>
 
 </html>

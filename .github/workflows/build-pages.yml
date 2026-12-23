@@ -1,0 +1,68 @@
+name: Rebuild the search pages
+
+# Writes today's open mic list into index.html and regenerates the city, day
+# and mic pages plus sitemap.xml from data/open-mics.json (scripts/build-pages.js).
+# Runs when the list or the page code changes, after each data bot, and just
+# after midnight Pacific so "today" and each mic's next date stay right.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/open-mics.json'
+      - 'index.html'
+      - 'app.js'
+      - 'pages.css'
+      - 'scripts/build-pages.js'
+      - 'scripts/seo/**'
+  workflow_run:
+    workflows:
+      - 'Update Emerald City open mic dates'
+      - 'Update BARK performer list'
+    types: [completed]
+  schedule:
+    - cron: '7 7 * * *' # 12:07 AM Pacific in summer
+    - cron: '7 8 * * *' # 12:07 AM Pacific in winter
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: open-mics-data
+  cancel-in-progress: false
+
+jobs:
+  build-pages:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build, commit and push the pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            node scripts/build-pages.js
+            git add -A -- index.html sitemap.xml open-mics mics submit-open-mic report-a-change
+            if git diff --cached --quiet; then
+              echo "The pages are already up to date."
+              exit 0
+            fi
+            git commit -m "Rebuild the search pages from the open mic list"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Could not push the rebuilt pages after 3 attempts." >&2
+          exit 1
