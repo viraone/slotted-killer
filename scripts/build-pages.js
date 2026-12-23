@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { buildMicFacts } = require('./seo/mic-facts');
 const { DAY_NAMES, seattleToday } = require('./seo/app-bridge');
+const { buildHomeCardBlock } = require('./seo/live-cards');
 const render = require('./seo/render');
 
 const REPO_ROOT = path.join(__dirname, '..');
@@ -159,7 +160,14 @@ function build(options) {
     'utf8'
   );
 
-  let homeHtml = injectBlock(rootHtml, 'list', render.homeListHtml(model));
+  let homeList = render.homeListHtml(model);
+  try {
+    const liveCards = buildHomeCardBlock(records, todayKey);
+    if (liveCards.html) homeList = [homeList, liveCards.html].join('\n');
+  } catch (error) {
+    console.warn(`Warning: live open mic cards were not pre-rendered: ${error && error.message ? error.message : String(error)}`);
+  }
+  let homeHtml = injectBlock(rootHtml, 'list', homeList);
   homeHtml = injectBlock(homeHtml, 'browse', render.browseHtml(model.days, model.cities));
   homeHtml = injectBlock(homeHtml, 'jsonld', render.homeJsonLdHtml(model));
   fs.writeFileSync(path.join(outDir, 'index.html'), ensureTrailingNewline(homeHtml), 'utf8');

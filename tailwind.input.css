@@ -14,3 +14,8 @@
   visibility: hidden;
   min-height: 1rem;
 }
+
+/* The side panel waits until the live mic cards are drawn, so it is not seen jumping up */
+.grid:has(#openMicMapList > .seo-list) > #openMicTonightPanel {
+  visibility: hidden;
+}

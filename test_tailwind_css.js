@@ -91,4 +91,9 @@ const ruleBody = ruleMatch[1];
 assert.match(ruleBody, /display:\s*block;/);
 assert.match(ruleBody, /min-height:\s*1rem;/);
 
+const panelRuleMatch = /\.grid:has\(#openMicMapList > \.seo-list\) > #openMicTonightPanel\s*\{([^}]*)\}/.exec(inputCss);
+assert.ok(panelRuleMatch, 'panel rule block found');
+const panelRuleBody = panelRuleMatch[1];
+assert.match(panelRuleBody, /visibility:\s*hidden;/);
+
 console.log('test_tailwind_css: all assertions passed');

@@ -9,11 +9,74 @@ const CALENDAR_DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursda
 const APP_PATH = path.join(__dirname, '..', '..', 'app.js');
 const DATE_KEY_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
+function readAppSource() {
+  return fs.readFileSync(APP_PATH, 'utf8');
+}
+
 function sliceAppFunction(source, name) {
   const start = source.indexOf(`function ${name}(`);
   if (start === -1) throw new Error(`function ${name} not found in app.js`);
-  const end = source.indexOf('\nfunction ', start + 1);
+  const nextFunction = /\n(?:async\s+)?function\s+[A-Za-z_$]/.exec(source.slice(start + 1));
+  const end = nextFunction ? start + 1 + nextFunction.index : -1;
   return source.slice(start, end === -1 ? undefined : end);
+}
+
+// Slice a top-level const/let/var statement (including multi-line string or
+// object literals) out of app.js, so build-time helpers read the same values
+// the live page uses instead of keeping a copy.
+function sliceAppConst(source, name) {
+  const pattern = new RegExp(`(?:^|\\n)((?:const|let|var)\\s+${name}\\s*=)`);
+  const match = pattern.exec(source);
+  if (!match) throw new Error(`constant ${name} not found in app.js`);
+  const start = match.index + (match[0][0] === '\n' ? 1 : 0);
+  let depth = 0;
+  let quote = '';
+  let lineComment = false;
+  let blockComment = false;
+  for (let i = start; i < source.length; i += 1) {
+    const ch = source[i];
+    const next = source[i + 1];
+    if (lineComment) {
+      if (ch === '\n') lineComment = false;
+      continue;
+    }
+    if (blockComment) {
+      if (ch === '*' && next === '/') {
+        blockComment = false;
+        i += 1;
+      }
+      continue;
+    }
+    if (quote) {
+      if (ch === '\\') i += 1;
+      else if (ch === quote) quote = '';
+      continue;
+    }
+    if (ch === '/' && next === '/') {
+      lineComment = true;
+      i += 1;
+      continue;
+    }
+    if (ch === '/' && next === '*') {
+      blockComment = true;
+      i += 1;
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === '`') {
+      quote = ch;
+      continue;
+    }
+    if (ch === '(' || ch === '[' || ch === '{') {
+      depth += 1;
+      continue;
+    }
+    if (ch === ')' || ch === ']' || ch === '}') {
+      depth -= 1;
+      continue;
+    }
+    if (ch === ';' && depth === 0) return source.slice(start, i + 1);
+  }
+  throw new Error(`constant ${name} is unterminated in app.js`);
 }
 
 function loadAppFunctions(names) {
@@ -166,7 +229,11 @@ function pacificOffset(dateKey) {
 }
 
 module.exports = {
+  APP_PATH,
   DAY_NAMES,
+  readAppSource,
+  sliceAppFunction,
+  sliceAppConst,
   toBridgeMic,
   occursOn,
   nextOccurrence,
