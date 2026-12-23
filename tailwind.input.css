@@ -7,3 +7,10 @@
     @apply w-full rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-3 text-base text-zinc-100 placeholder-zinc-600 outline-none transition focus:border-red-500 focus:ring-2 focus:ring-red-500/20 disabled:cursor-not-allowed disabled:opacity-50;
   }
 }
+
+/* Keeps the line's height so the page does not jump when app.js fills it in */
+#openMicListUpdateLine[hidden] {
+  display: block;
+  visibility: hidden;
+  min-height: 1rem;
+}

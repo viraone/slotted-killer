@@ -82,4 +82,13 @@ assert.equal(
   'tailwind.css changed without restamping: run node scripts/build-css.js'
 );
 
+const inputCssPath = path.join(__dirname, 'tailwind.input.css');
+const inputCss = fs.readFileSync(inputCssPath, 'utf8');
+assert.match(inputCss, /#openMicListUpdateLine\[hidden\]\s*\{[^}]*visibility:\s*hidden;[^}]*\}/);
+const ruleMatch = /#openMicListUpdateLine\[hidden\]\s*\{([^}]*)\}/.exec(inputCss);
+assert.ok(ruleMatch, 'rule block found');
+const ruleBody = ruleMatch[1];
+assert.match(ruleBody, /display:\s*block;/);
+assert.match(ruleBody, /min-height:\s*1rem;/);
+
 console.log('test_tailwind_css: all assertions passed');
