@@ -2,6 +2,8 @@ name: Rebuild the search pages
 
 # Writes today's open mic list into index.html and regenerates the city, day
 # and mic pages plus sitemap.xml from data/open-mics.json (scripts/build-pages.js).
+# Also rebuilds tailwind.css from the class names in index.html and app.js
+# (scripts/build-css.js), so a new class is styled even if it was pushed unbuilt.
 # Runs when the list or the page code changes, after each data bot, and just
 # after midnight Pacific so "today" and each mic's next date stay right.
 on:
@@ -14,6 +16,9 @@ on:
       - 'pages.css'
       - 'scripts/build-pages.js'
       - 'scripts/seo/**'
+      - 'scripts/build-css.js'
+      - 'tailwind.config.js'
+      - 'tailwind.input.css'
   workflow_run:
     workflows:
       - 'Update Emerald City open mic dates'
@@ -52,8 +57,9 @@ jobs:
           for attempt in 1 2 3; do
             git fetch origin main
             git reset --hard origin/main
+            node scripts/build-css.js || echo "::warning::tailwind.css was not rebuilt; the pages are still rebuilt."
             node scripts/build-pages.js
-            git add -A -- index.html sitemap.xml open-mics mics submit-open-mic report-a-change
+            git add -A -- index.html tailwind.css sitemap.xml open-mics mics submit-open-mic report-a-change
             if git diff --cached --quiet; then
               echo "The pages are already up to date."
               exit 0

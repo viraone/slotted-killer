@@ -74,7 +74,8 @@ assert.ok(html.includes('<link rel="icon" href="/favicon.ico" sizes="48x48">'));
 assert.ok(html.includes('<link rel="icon" href="/icon.svg" type="image/svg+xml">'));
 assert.ok(html.includes('<link rel="apple-touch-icon" href="/apple-touch-icon.png">'));
 
-assert.ok(html.includes('<link rel="preconnect" href="https://cdn.tailwindcss.com">'));
+assert.ok(!html.includes('cdn.tailwindcss.com'), 'html does not include cdn.tailwindcss.com');
+assert.ok(!html.includes('text/tailwindcss'), 'html does not include text/tailwindcss');
 assert.ok(html.includes('<link rel="preconnect" href="https://cdn.jsdelivr.net">'));
 assert.ok(html.includes('<link rel="preconnect" href="https://ldodkbdzljfpbnzrpxpu.supabase.co" crossorigin>'));
 
@@ -97,7 +98,20 @@ assert.ok(bodyClass[1].split(/\s+/).includes('openmicmap-mode'), 'body class inc
 assert.ok(/\bdefer\b/.test(scriptTagForSrc(html, 'supabase-js')), 'supabase-js script has defer');
 assert.ok(/\bdefer\b/.test(scriptTagForSrc(html, '/analytics.js')), 'analytics.js script has defer');
 assert.ok(/\bdefer\b/.test(scriptTagForSrc(html, 'app.js')), 'app.js script has defer');
-assert.ok(!/\bdefer\b/.test(scriptTagForSrc(html, 'cdn.tailwindcss.com')), 'tailwind script has no defer');
+
+const tailwindLinkMatches = html.match(/<link rel="stylesheet" href="\/tailwind\.css\?v=[0-9a-f]{8}">/g);
+assert.ok(tailwindLinkMatches, 'tailwind.css stylesheet link exists');
+assert.equal(tailwindLinkMatches.length, 1, 'exactly one tailwind.css stylesheet link');
+const tailwindLinkIndex = html.indexOf(tailwindLinkMatches[0]);
+const pagesCssIndex = html.indexOf('href="/pages.css');
+const headEndIndex = html.indexOf('</head>');
+assert.ok(pagesCssIndex !== -1, 'pages.css link exists');
+assert.ok(headEndIndex !== -1, 'head end exists');
+assert.ok(tailwindLinkIndex > pagesCssIndex, 'tailwind.css link comes after pages.css link');
+assert.ok(tailwindLinkIndex < headEndIndex, 'tailwind.css link is inside head');
+const styleCssIndex = html.indexOf('href="style.css?v=');
+assert.ok(styleCssIndex !== -1, 'style.css link exists');
+assert.ok(styleCssIndex > tailwindLinkIndex, 'style.css link comes after tailwind.css link');
 
 ['jsonld', 'list', 'browse'].forEach((name) => {
   assert.equal(countMatches(html, `<!-- seo:${name}:start -->`), 1, `seo:${name}:start appears once`);
