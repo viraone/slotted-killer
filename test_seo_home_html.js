@@ -112,6 +112,8 @@ assert.ok(tailwindLinkIndex < headEndIndex, 'tailwind.css link is inside head');
 const styleCssIndex = html.indexOf('href="style.css?v=');
 assert.ok(styleCssIndex !== -1, 'style.css link exists');
 assert.ok(styleCssIndex > tailwindLinkIndex, 'style.css link comes after tailwind.css link');
+// A link further down lets phones draw the first mic card before it is styled, then the page jumps
+assert.ok(styleCssIndex < html.indexOf('</head>'), 'style.css link is in the head');
 
 ['jsonld', 'list', 'browse'].forEach((name) => {
   assert.equal(countMatches(html, `<!-- seo:${name}:start -->`), 1, `seo:${name}:start appears once`);
