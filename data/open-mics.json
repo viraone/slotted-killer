@@ -1575,35 +1575,6 @@
     "longitude": -122.345462
   },
   {
-    "id": "tims-tavern-9655-16th-ave-sw-seattle-wa-98106",
-    "name": "Tim's Tavern",
-    "location": "9655 16th Ave SW, Seattle, WA 98106",
-    "timeSignupStart": "6:30pm/7pm",
-    "signupType": "in-person",
-    "signupDetails": "In-person signup starts at 6:30 PM.",
-    "monday": "no",
-    "tuesday": "Yes",
-    "wednesday": "no",
-    "thursday": "no",
-    "friday": "no",
-    "saturday": "no",
-    "sunday": "no",
-    "priceForTime": "No cover",
-    "openMicType": "Variety (Music, Comedy, etc.)",
-    "ageRequirement": "21+",
-    "requirementsInfo": "Music, comedy, spoken word, and more.",
-    "host": "Levi",
-    "phone": "(206) 588-2452",
-    "webSignup": "",
-    "recurrenceText": "Every Tuesday",
-    "recurrence": {
-      "type": "weekly",
-      "weekday": "Tuesday"
-    },
-    "latitude": 47.5158507,
-    "longitude": -122.3557004
-  },
-  {
     "id": "chop-suey-scrambler-jam-1325-e-madison-st-seattle-wa-98122",
     "name": "Chop Suey (Scrambler Jam)",
     "location": "1325 E Madison St, Seattle, WA 98122",
@@ -1621,13 +1592,16 @@
     "requirementsInfo": "Part open mic, part open jam session, with comics in supporting roles. Full backline provided. Sign ups start at 7:00 PM and the show starts at 8:00 PM.",
     "signupDetails": "Sign up in person at 7:00 PM. Show at 8:00 PM.",
     "showWhenInactive": true,
-    "contact": "https://chopsuey.com/tm-event/scrambler-jam-12/",
+    "contact": "",
     "webSignup": "",
     "recurrenceText": "Every 4th Tuesday of the Month",
     "recurrence": {
       "type": "monthly-nth-weekday",
       "weekday": "Tuesday",
-      "nth": 4
+      "nth": 4,
+      "skipDates": [
+        "2026-12-22"
+      ]
     },
     "latitude": 47.61492,
     "longitude": -122.31453
