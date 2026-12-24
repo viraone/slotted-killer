@@ -835,6 +835,9 @@
       "type": "monthly-nth-weekday",
       "weekday": "Wednesday",
       "nth": -1,
+      "skipDates": [
+        "2026-12-30"
+      ],
       "additionalDates": [
         "2026-12-23"
       ]
