@@ -779,7 +779,7 @@
     "priceForTime": "Free",
     "openMicType": "Comedy",
     "ageRequirement": "21+",
-    "requirementsInfo": "Tap In Comedy stand-up open mic. 1st and 3rd Wednesday of every month. Show starts at 7:00 PM. Online signups.",
+    "requirementsInfo": "Tap In Comedy stand-up open mic. 1st and 3rd Wednesday of every month. Show starts at 7:00 PM. Online signups. Extra mic Wednesday, Dec 30, 2026, 7:00 PM, with Ashton Buell, Blake Kiltoff, Bobby Glesne, Christian Mateo, Cody Clemens, John Gardner, Noah Nguyen, Phil Ganz, Rich Snyder and Austin Schnarrs.",
     "host": "Derek Anthony",
     "webSignup": "https://docs.google.com/forms/d/e/1FAIpQLSdOELox5NHhOTNc-1KolAhhHtwXkLcq2-0YvqleKhVRdtfalA/viewform",
     "recurrenceText": "Every 1st & 3rd Wednesday",
@@ -789,6 +789,9 @@
       "nth": [
         1,
         3
+      ],
+      "additionalDates": [
+        "2026-12-30"
       ]
     },
     "latitude": 47.55354,
@@ -799,13 +802,15 @@
       "2026-11-04": "Peter Artman",
       "2026-11-18": "Meaghan Elwood",
       "2026-12-02": "Anthony Schuman",
-      "2026-12-16": "Corey Bennett"
+      "2026-12-16": "Corey Bennett",
+      "2026-12-30": "Aaron Reiten"
     },
     "hostSchedule": {
       "2026-10-21": "Allison Fine",
       "2026-11-18": "Kevin Shiuan",
       "2026-12-02": "Ericka Kendall",
-      "2026-12-16": "Allison Fine"
+      "2026-12-16": "Allison Fine",
+      "2026-12-30": "Allison Fine"
     }
   },
   {
@@ -928,7 +933,7 @@
     "priceForTime": "Free",
     "openMicType": "Comedy",
     "ageRequirement": "",
-    "requirementsInfo": "Comedy open mic. Dec 25, 2026: Christmas Day open mic and food drive for the Ballard Food Bank, 7-9 PM. Free show, with karaoke to follow. Bring a nonperishable food donation if you can.",
+    "requirementsInfo": "Comedy open mic. Dec 25, 2026: Christmas Day open mic and food drive for the Ballard Food Bank, 7-9 PM. Headliner: Ahmed Guyo. Feature: Masih Ahmad. Free show, with karaoke to follow. Bring a nonperishable food donation if you can.",
     "contact": "https://www.instagram.com/therickshawhaha/",
     "webSignup": "https://stagetimepnw.tapandlaunch.com",
     "recurrenceText": "Every Friday",
@@ -944,6 +949,9 @@
     },
     "latitude": 47.705273,
     "longitude": -122.354452,
+    "featureSchedule": {
+      "2026-12-25": "Masih Ahmad"
+    },
     "showWhenInactive": true,
     "holidayConfirmed": {
       "2026-12-25": {
