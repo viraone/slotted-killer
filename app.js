@@ -3432,10 +3432,20 @@ function refreshOpenMicActiveHighlight() {
   });
 }
 
+function showCoffeeLink(card) {
+  const template = document.getElementById('openMicCoffeeTemplate');
+  if (!card || !template) return;
+  if (card.querySelector('.open-mic-coffee')) return;
+  document.querySelectorAll('.open-mic-coffee').forEach((el) => el.remove());
+  card.append(template.content.cloneNode(true));
+}
+
 function setActiveOpenMic(id) {
   activeOpenMicId = id;
   document.querySelectorAll('.open-mic-card--active').forEach((el) => el.classList.remove('open-mic-card--active'));
-  document.getElementById(`open-mic-card-${id}`)?.classList.add('open-mic-card--active');
+  const card = document.getElementById(`open-mic-card-${id}`);
+  card?.classList.add('open-mic-card--active');
+  showCoffeeLink(card);
   refreshOpenMicActiveHighlight();
 }
 

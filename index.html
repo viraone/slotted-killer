@@ -34,7 +34,7 @@
 <!-- seo:jsonld:end -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="preconnect" href="https://ldodkbdzljfpbnzrpxpu.supabase.co" crossorigin>
-  <link rel="stylesheet" href="/tailwind.css?v=a6369bf8">
+  <link rel="stylesheet" href="/tailwind.css?v=aa2916bf">
   <link rel="stylesheet" href="style.css?v=20261222a">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="/analytics.js" defer></script>
@@ -114,19 +114,7 @@
 
             <!-- Location Button placed cleanly -->
             <div class="text-center">
-              <div class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2 sm:flex sm:justify-center sm:whitespace-nowrap">
-              <a id="buyMeACoffeeLink" href="https://buymeacoffee.com/viradeth" target="_blank" rel="noopener noreferrer"
-                class="w-full sm:w-auto inline-flex justify-center items-center gap-1 sm:gap-1.5 whitespace-nowrap rounded-full border border-[#FFDD00] px-2.5 sm:px-4 py-[7px] text-[11px] sm:text-xs leading-4 font-black text-[#FFDD00] transition-all duration-200 hover:bg-[#FFDD00]/10 active:scale-95 focus:outline-none">
-                <svg class="h-3.5 w-3.5 shrink-0 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
-                  <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
-                  <line x1="6" y1="2" x2="6" y2="4"></line>
-                  <line x1="10" y1="2" x2="10" y2="4"></line>
-                  <line x1="14" y1="2" x2="14" y2="4"></line>
-                </svg>
-                <span class="tracking-tight">Buy Me a Coffee</span>
-              </a>
+              <div class="flex justify-center">
               <div class="relative w-full sm:w-auto">
                 <button id="openMicLocationButton" type="button"
                   class="group w-full sm:w-auto inline-flex justify-center items-center gap-2 rounded-full bg-[#00C805] px-4 py-2 text-xs font-black text-black shadow-[0_0_20px_rgba(0,200,5,0.45)] transition-all duration-200 hover:scale-105 hover:bg-[#00E006] hover:shadow-[0_0_28px_rgba(0,200,5,0.7)] active:scale-95 focus:outline-none cursor-pointer disabled:cursor-not-allowed disabled:opacity-50">
@@ -1680,7 +1668,23 @@
     </section>
   </div>
 
-  <script src="app.js?v=20261222e" defer></script>
+  <!-- Shown inside a mic card once that mic is tapped (showCoffeeLink in app.js) -->
+  <template id="openMicCoffeeTemplate">
+    <a href="https://buymeacoffee.com/viradeth" target="_blank" rel="noopener noreferrer"
+      class="open-mic-coffee mt-3 flex w-full min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#FFDD00] px-4 py-2 text-xs font-black text-[#FFDD00] transition-all duration-200 hover:bg-[#FFDD00]/10 active:scale-95 focus:outline-none">
+                <svg class="h-3.5 w-3.5 shrink-0 stroke-[2.5]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
+                  <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
+                  <line x1="6" y1="2" x2="6" y2="4"></line>
+                  <line x1="10" y1="2" x2="10" y2="4"></line>
+                  <line x1="14" y1="2" x2="14" y2="4"></line>
+                </svg>
+      <span class="tracking-tight">Buy Me a Coffee</span>
+    </a>
+  </template>
+
+  <script src="app.js?v=20261223a" defer></script>
 </body>
 
 </html>
