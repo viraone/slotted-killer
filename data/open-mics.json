@@ -936,7 +936,7 @@
     "priceForTime": "Free",
     "openMicType": "Comedy",
     "ageRequirement": "",
-    "requirementsInfo": "Comedy open mic. Dec 25, 2026: Christmas Day open mic and food drive for the Ballard Food Bank, 7-9 PM. Headliner: Ahmed Guyo. Feature: Masih Ahmad. Free show, with karaoke to follow. Bring a nonperishable food donation if you can.",
+    "requirementsInfo": "Comedy open mic. Saturday, Dec 26, 2026 (moved from Christmas Day): open mic and food drive for the Ballard Food Bank, 7-9 PM. Headliner: Ahmed Guyo. Feature: Masih Ahmad. Free show, with karaoke to follow. Bring a nonperishable food donation if you can.",
     "contact": "https://www.instagram.com/therickshawhaha/",
     "webSignup": "https://stagetimepnw.tapandlaunch.com",
     "recurrenceText": "Every Friday",
@@ -944,10 +944,12 @@
       "type": "weekly",
       "weekday": "Friday",
       "skipDates": [
-        "2026-12-11"
+        "2026-12-11",
+        "2026-12-25"
       ],
       "additionalDates": [
-        "2026-12-12"
+        "2026-12-12",
+        "2026-12-26"
       ]
     },
     "latitude": 47.705273,
