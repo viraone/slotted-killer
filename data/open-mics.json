@@ -2627,5 +2627,41 @@
     "showWhenInactive": true,
     "latitude": 47.199007,
     "longitude": -122.213167
+  },
+  {
+    "id": "fremont-abbey-4272-fremont-ave-n-seattle-wa-98103",
+    "name": "Open Arts Mic at Fremont Abbey",
+    "venue": "Fremont Abbey",
+    "location": "4272 Fremont Ave N, Seattle, WA 98103",
+    "timeSignupStart": "7:30pm/8pm",
+    "signupType": "in-person",
+    "signupDetails": "Sign up in person at 7:30 PM. The order is random, so there is no need to rush.",
+    "monday": "no",
+    "tuesday": "Yes",
+    "wednesday": "no",
+    "thursday": "no",
+    "friday": "no",
+    "saturday": "no",
+    "sunday": "no",
+    "priceForTime": "Free",
+    "openMicType": "Variety / All Talents Welcome",
+    "ageRequirement": "All Ages",
+    "requirementsInfo": "All kinds of performers welcome, comics included. Original material only, about PG-13. Unplugged, no PA. 1st and 3rd Tuesdays, back January 5, 2027 after a December break.",
+    "website": "https://www.fremontabbey.org/openartsmic/",
+    "contact": "https://www.facebook.com/groups/328922623852217",
+    "webSignup": "",
+    "recurrenceText": "Every 1st & 3rd Tuesday",
+    "recurrence": {
+      "type": "monthly-multiple-nth-weekdays",
+      "weekday": "Tuesday",
+      "startDate": "2027-01-05",
+      "nth": [
+        1,
+        3
+      ]
+    },
+    "showWhenInactive": true,
+    "latitude": 47.659104,
+    "longitude": -122.349932
   }
 ]
