@@ -956,7 +956,7 @@
     "latitude": 47.705273,
     "longitude": -122.354452,
     "featureSchedule": {
-      "2026-12-25": "Masih Ahmad"
+      "2026-12-26": "Masih Ahmad"
     },
     "showWhenInactive": true,
     "holidayConfirmed": {
@@ -964,6 +964,9 @@
         "confirmedOn": "2026-12-19",
         "source": "venue-post"
       }
+    },
+    "hostSchedule": {
+      "2026-12-26": "Noah Rubin"
     }
   },
   {
