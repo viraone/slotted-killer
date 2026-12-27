@@ -1463,7 +1463,10 @@
     "recurrenceText": "Every Sunday",
     "recurrence": {
       "type": "weekly",
-      "weekday": "Sunday"
+      "weekday": "Sunday",
+      "skipDates": [
+        "2026-12-27"
+      ]
     },
     "latitude": 47.4797,
     "longitude": -122.2031
