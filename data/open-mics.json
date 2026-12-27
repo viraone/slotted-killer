@@ -1244,8 +1244,12 @@
       "type": "weekly",
       "weekday": "Thursday",
       "skipDates": [
-        "2026-11-26"
+        "2026-11-26",
+        "2026-12-31"
       ]
+    },
+    "hostSchedule": {
+      "2027-01-07": "Donald Robert"
     }
   },
   {
