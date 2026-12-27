@@ -966,26 +966,6 @@
     "longitude": -122.319023
   },
   {
-    "id": "sandwhich-starr-705-n-1st-st-tacoma-wa-98403",
-    "name": "Sandwhich Starr",
-    "location": "705 N 1st St, Tacoma, WA 98403",
-    "timeSignupStart": "6pm/",
-    "monday": "no",
-    "tuesday": "no",
-    "wednesday": "no",
-    "thursday": "no",
-    "friday": "no",
-    "saturday": "no",
-    "sunday": "REQ. ->",
-    "priceForTime": "Free",
-    "openMicType": "Only Comedy",
-    "ageRequirement": "",
-    "requirementsInfo": "Last Sun.",
-    "webSignup": "https://www.instagram.com/starrpowercomedy?igsh=Mjd0ZmlmdjM0OWpq",
-    "latitude": 47.263477,
-    "longitude": -122.449506
-  },
-  {
     "id": "st-andrews-pub-7406-aurora-ave-n-seattle-wa-98103",
     "name": "St. Andrews Pub",
     "location": "7406 Aurora Ave N, Seattle, WA 98103",
