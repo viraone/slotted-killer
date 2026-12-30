@@ -911,7 +911,7 @@
     "priceForTime": "Free",
     "openMicType": "Comedy",
     "ageRequirement": "",
-    "requirementsInfo": "Comedy open mic.",
+    "requirementsInfo": "Comedy open mic. Fri, Jan 1, 2027: Read the Room New Year's Day Edition, 7–9 PM, headliner Jen Saunderson, feature James K. Summers.",
     "contact": "https://www.instagram.com/therickshawhaha/",
     "webSignup": "https://stagetimepnw.tapandlaunch.com",
     "recurrenceText": "Every Friday",
@@ -930,12 +930,17 @@
     "latitude": 47.705273,
     "longitude": -122.354452,
     "featureSchedule": {
-      "2026-12-26": "Masih Ahmad"
+      "2026-12-26": "Masih Ahmad",
+      "2027-01-01": "James K. Summers"
     },
     "showWhenInactive": true,
     "holidayConfirmed": {
       "2026-12-25": {
         "confirmedOn": "2026-12-19",
+        "source": "venue-post"
+      },
+      "2027-01-01": {
+        "confirmedOn": "2026-12-29",
         "source": "venue-post"
       }
     },
@@ -1962,15 +1967,16 @@
     "priceForTime": "Free",
     "openMicType": "Mix Mic / Comedy allowed",
     "ageRequirement": "All ages",
-    "requirementsInfo": "Veracity Open Mic Night (fall edition) at the Vera Project. All acts welcome: music, poetry, comedy, magic, whatever your heart desires. Free and all ages. Sign-ups at 6:30 PM, show at 7:00 PM.",
+    "requirementsInfo": "Veracity Open Mic Night at the Vera Project gallery. Next: Sun, Jan 10, 2027, the first all-ages open mic of the year. All acts welcome: music, poetry, comedy, dance, whatever your heart desires. Free and all ages. Sign-ups at 6:30 PM, show at 7:00 PM.",
     "contact": "https://www.instagram.com/veracitybooking/",
     "webSignup": "",
-    "recurrenceText": "Sun, Nov 22",
+    "recurrenceText": "Sun, Nov 22 & Sun, Jan 10",
     "recurrence": {
       "type": "one-time",
       "weekday": "Sunday",
       "additionalDates": [
-        "2026-11-22"
+        "2026-11-22",
+        "2027-01-10"
       ]
     },
     "latitude": 47.622033,
