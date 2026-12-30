@@ -582,7 +582,7 @@
     "id": "darrells-tavern-18041-aurora-ave-n-shoreline-wa-98133",
     "name": "Darrell's Tavern",
     "location": "18041 Aurora Ave N, Shoreline, WA 98133",
-    "timeSignupStart": "7pm/8pm",
+    "timeSignupStart": "7:30pm/8pm",
     "monday": "no",
     "tuesday": "no",
     "wednesday": "Yes",
@@ -594,7 +594,7 @@
     "openMicType": "Mix Music Mic / Comedy",
     "ageRequirement": "21+",
     "requirementsInfo": "Mix music mic and comedy is allowed.",
-    "signupDetails": "Sign up in person at 7:00PM",
+    "signupDetails": "Sign up in person at 7:30PM",
     "website": "https://darrellstavern.com",
     "phone": "(206) 542-6688",
     "webSignup": "",
@@ -683,7 +683,10 @@
       "weekday": "Wednesday"
     },
     "latitude": 47.676108,
-    "longitude": -122.364076
+    "longitude": -122.364076,
+    "featureSchedule": {
+      "2026-12-30": "Viradeth Xay-ananh"
+    }
   },
   {
     "id": "flight-path-1832-s-120th-st-burien-wa-98168",
@@ -1548,7 +1551,7 @@
     "openMicType": "Mix Music Mic / Comedy",
     "ageRequirement": "",
     "requirementsInfo": "\"Shoreline Sunday\" community music night — all genres, comedy, poetry & spoken word welcome. Perform solo, sing with your own backing track, or form a band; live bass, drums, and keyboard provided by the host. Up to 3 songs per performer.",
-    "host": "Rotating hosts",
+    "host": "Patrick Ferris",
     "contact": "https://www.instagram.com/1928tapgrillkaraoke/",
     "webSignup": "",
     "recurrenceText": "Every Sunday",
@@ -2232,7 +2235,10 @@
     "recurrenceText": "Every Wednesday",
     "recurrence": {
       "type": "weekly",
-      "weekday": "Wednesday"
+      "weekday": "Wednesday",
+      "skipDates": [
+        "2026-12-30"
+      ]
     },
     "latitude": 47.689232,
     "longitude": -122.355217
