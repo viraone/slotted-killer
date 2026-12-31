@@ -290,8 +290,8 @@
     "sunday": "no",
     "priceForTime": "Free",
     "openMicType": "Comedy",
-    "ageRequirement": "21+ (18+ on Dec 30)",
-    "requirementsInfo": "Stand-up comedy open mic. Sign up online via Bark Entertainment or at the door at 6:30 PM. Wednesday, Dec 30, 2026: Never Ending Open Mic, 18+.",
+    "ageRequirement": "21+",
+    "requirementsInfo": "Stand-up comedy open mic. Sign up online via Bark Entertainment or at the door at 6:30 PM.",
     "signupDetails": "Online sign up https://www.barkentertainment.com/open-mic",
     "webSignup": "https://www.barkentertainment.com/open-mic",
     "recurrenceText": "Every Tuesday & Wednesday",
@@ -1278,6 +1278,13 @@
         "confirmedOn": "2026-11-25",
         "source": "venue-post"
       }
+    },
+    "recurrence": {
+      "type": "weekly",
+      "weekday": "Thursday",
+      "skipDates": [
+        "2026-12-31"
+      ]
     }
   },
   {
@@ -1303,7 +1310,10 @@
     "recurrenceText": "Every Thursday",
     "recurrence": {
       "type": "weekly",
-      "weekday": "Thursday"
+      "weekday": "Thursday",
+      "skipDates": [
+        "2026-12-31"
+      ]
     },
     "latitude": 46.663216,
     "longitude": -122.97033
@@ -1494,7 +1504,8 @@
       "type": "monthly-last-weekday",
       "weekday": "Thursday",
       "skipDates": [
-        "2026-11-26"
+        "2026-11-26",
+        "2026-12-31"
       ]
     },
     "latitude": 47.61462,
@@ -1783,7 +1794,10 @@
     "recurrenceText": "Every Thursday",
     "recurrence": {
       "type": "weekly",
-      "weekday": "Thursday"
+      "weekday": "Thursday",
+      "skipDates": [
+        "2026-12-31"
+      ]
     },
     "latitude": 47.255383,
     "longitude": -122.471522
@@ -2079,7 +2093,8 @@
       "skipDates": [
         "2026-11-26",
         "2027-11-11",
-        "2027-11-25"
+        "2027-11-25",
+        "2026-12-31"
       ]
     },
     "showWhenInactive": true,
